@@ -1,4 +1,12 @@
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateContent } from "./content";
@@ -22,6 +30,17 @@ export function preparePages(projectRoot = root) {
   rmSync(destination, { recursive: true, force: true });
   mkdirSync(destination, { recursive: true });
   cpSync(source, destination, { recursive: true });
+  const publicDocuments = resolve(projectRoot, "public/documents");
+  if (existsSync(publicDocuments)) {
+    const publishedDocuments = resolve(destination, "documents");
+    cpSync(publicDocuments, publishedDocuments, { recursive: true });
+    for (const filename of readdirSync(publicDocuments).filter((name) => name.endsWith(".pdf"))) {
+      const sourcePdf = readFileSync(resolve(publicDocuments, filename));
+      const publishedPdf = readFileSync(resolve(publishedDocuments, filename));
+      if (sourcePdf.subarray(0, 5).toString("ascii") !== "%PDF-" || !sourcePdf.equals(publishedPdf))
+        throw new Error(`PDF was not copied byte-for-byte into the Pages artifact: ${filename}`);
+    }
+  }
   cpSync(resolve(source, "404/index.html"), resolve(destination, "404.html"));
   writeFileSync(resolve(destination, ".nojekyll"), "");
   return paths;

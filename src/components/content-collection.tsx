@@ -16,6 +16,7 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const collection = getCollection(kind);
+  const numberedEntries = collection.filter((entry) => entry.order !== undefined).length;
   const categories = ["All", ...new Set(collection.flatMap((entry) => entry.categories))];
   const filtered = collection.filter(
     (entry) =>
@@ -69,7 +70,9 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
               <article key={entry.slug}>
                 <div className="entry-meta">
                   <span>
-                    {entry.order ? `Project ${String(entry.order).padStart(2, "0")}` : "Work"}
+                    {entry.order
+                      ? `Project ${String(numberedEntries - entry.order + 1).padStart(2, "0")}`
+                      : "Work"}
                     {" / "}
                     {entry.categories.join(" / ")}
                   </span>
@@ -98,6 +101,17 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
                     rel="noopener noreferrer"
                   >
                     View project report
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
+                {entry.repository && (
+                  <a
+                    href={entry.repository}
+                    className="text-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View team repository on GitHub
                     <ArrowUpRight size={15} />
                   </a>
                 )}

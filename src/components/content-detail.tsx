@@ -136,7 +136,7 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
         {entry.repository && (
           <Button variant="outline" asChild>
             <a href={entry.repository} target="_blank" rel="noopener noreferrer">
-              Repository
+              View team repository on GitHub
               <ArrowUpRight />
             </a>
           </Button>

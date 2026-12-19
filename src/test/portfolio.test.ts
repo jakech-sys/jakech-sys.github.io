@@ -40,6 +40,15 @@ describe("Professional integrity", () => {
     ]);
     expect(entries.every((entry) => entry.status === "Completed")).toBe(true);
     expect(entries.map((entry) => entry.order)).toEqual([1, 2, 3, 4]);
+    expect(entries.map((entry) => entry.slug)).toEqual([
+      "enterprise-cloud-migration",
+      "openstack-networking-application",
+      "docker-swarm-kubernetes-azure",
+      "azure-vmss-autoscaling",
+    ]);
+    expect(
+      entries.map((entry) => `Project ${String(entries.length - (entry.order ?? 0) + 1).padStart(2, "0")}`),
+    ).toEqual(["Project 04", "Project 03", "Project 02", "Project 01"]);
     const teamProject = entries.find((entry) => entry.slug === "enterprise-cloud-migration");
     expect(teamProject?.repository).toBe("https://github.com/saul888/Group3-Cloud-Migration-2026");
     expect(entries.every((entry) => Boolean(entry.report))).toBe(true);
