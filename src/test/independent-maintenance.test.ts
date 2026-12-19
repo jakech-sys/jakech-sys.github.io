@@ -12,7 +12,9 @@ function root() {
   roots.push(directory);
   return directory;
 }
-afterEach(() => roots.splice(0).forEach((directory) => rmSync(directory, { recursive: true, force: true })));
+afterEach(() =>
+  roots.splice(0).forEach((directory) => rmSync(directory, { recursive: true, force: true })),
+);
 
 describe("Independent maintenance", () => {
   it("keeps jakech.me consistent across sitemap, robots and GitHub Pages domain", () => {
@@ -20,8 +22,12 @@ describe("Independent maintenance", () => {
     mkdirSync(join(directory, "public"));
     generateContent(directory);
     expect(readFileSync(join(directory, "public/CNAME"), "utf8")).toBe("jakech.me\n");
-    expect(readFileSync(join(directory, "public/robots.txt"), "utf8")).toContain("https://jakech.me/sitemap.xml");
-    expect(readFileSync(join(directory, "public/sitemap.xml"), "utf8")).toContain("https://jakech.me/about");
+    expect(readFileSync(join(directory, "public/robots.txt"), "utf8")).toContain(
+      "https://jakech.me/sitemap.xml",
+    );
+    expect(readFileSync(join(directory, "public/sitemap.xml"), "utf8")).toContain(
+      "https://jakech.me/about",
+    );
   });
   it("preserves an owner-provided local portrait without downloading or overwriting it", async () => {
     const destination = join(root(), "portrait.jpg");
@@ -33,12 +39,20 @@ describe("Independent maintenance", () => {
   });
   it("stores a successful image download in the independent artifact", async () => {
     const destination = join(root(), "images/profile/portrait.jpg");
-    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response("IMAGE_BYTES", { headers: { "content-type": "image/jpeg" } }));
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(
+        new Response("IMAGE_BYTES", { headers: { "content-type": "image/jpeg" } }),
+      );
     await downloadPortrait(destination, fetcher);
     expect(readFileSync(destination, "utf8")).toBe("IMAGE_BYTES");
   });
   it("refuses a failed download rather than shipping a login page as the portrait", async () => {
-    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response("LOGIN", { headers: { "content-type": "text/html" } }));
-    await expect(downloadPortrait(join(root(), "portrait.jpg"), fetcher)).rejects.toThrow("Portrait download failed");
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response("LOGIN", { headers: { "content-type": "text/html" } }));
+    await expect(downloadPortrait(join(root(), "portrait.jpg"), fetcher)).rejects.toThrow(
+      "Portrait download failed",
+    );
   });
 });

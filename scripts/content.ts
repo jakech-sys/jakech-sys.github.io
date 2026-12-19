@@ -50,7 +50,10 @@ export function generateContent(projectRoot = root) {
       .map((path) => `<url><loc>${origin}${path}</loc></url>`)
       .join("")}</urlset>\n`,
   );
-  writeFileSync(resolve(projectRoot, "public/robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+  writeFileSync(
+    resolve(projectRoot, "public/robots.txt"),
+    `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
+  );
   writeFileSync(resolve(projectRoot, "public/CNAME"), new URL(origin).hostname + "\n");
   return paths;
 }

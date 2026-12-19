@@ -38,6 +38,7 @@ use the editor.
 - Publish Markdown through the build-time validator into published.json; never import raw content folders into browser modules, so draft bodies cannot ship.
 - Collections and detail pages share browser-safe rendering and typed metadata; empty collections are excluded from navigation and static exports.
 - GitHub Pages builds disable the server adapter and prerender every public path; prepare-pages refuses incomplete output, avoiding server rewrite dependencies.
+- Use directory-style trailing-slash URLs for internal links so static prerendering and direct GitHub Pages visits avoid trailing-slash redirect loops.
 - Theme preference is applied after hydration and persisted locally; system changes apply only without a manual preference.
 - Keep optional professional credentials in typed configuration with explicit evidence levels; empty arrays must render no sections to avoid implying unverified qualifications.
 - Prerender a dedicated /404 page but exclude it from the sitemap; static packaging requires its HTML and replaces the previous artifact to prevent stale pages.

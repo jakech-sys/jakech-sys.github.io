@@ -18,7 +18,9 @@ function Contact() {
   return (
     <section className="site-container page-content contact-page">
       <p className="eyebrow">{pageContent.contact.eyebrow}</p>
-      <h1 className="page-title">{pageContent.contact.title}<span className="text-primary">.</span>
+      <h1 className="page-title">
+        {pageContent.contact.title}
+        <span className="text-primary">.</span>
       </h1>
       <p className="page-lead">{pageContent.contact.introduction}</p>
       <Availability />
@@ -27,7 +29,9 @@ function Contact() {
           {profile.photo ? (
             <ProfilePortrait />
           ) : (
-            <div className="contact-monogram"><BrandMark /></div>
+            <div className="contact-monogram">
+              <BrandMark />
+            </div>
           )}
           <h2>{profile.name}</h2>
           <p>{profile.headline}</p>

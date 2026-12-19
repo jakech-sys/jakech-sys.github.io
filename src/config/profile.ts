@@ -5,10 +5,18 @@ import { education } from "./education";
 export const profile = {
   name: "John Akech",
   headline: "Infrastructure Engineering | Cloud & Distributed Systems",
-  get university() { return education[0]?.university ?? ""; },
-  get degree() { return education[0]?.degree ?? ""; },
-  get track() { return education[0]?.track ?? ""; },
-  get graduation() { return education[0]?.graduation ?? 0; },
+  get university() {
+    return education[0]?.university ?? "";
+  },
+  get degree() {
+    return education[0]?.degree ?? "";
+  },
+  get track() {
+    return education[0]?.track ?? "";
+  },
+  get graduation() {
+    return education[0]?.graduation ?? 0;
+  },
   location: "Kigali, Rwanda",
   availability: "Open to Summer 2027 Internship Opportunities",
   github: "https://github.com/jakech-sys",
@@ -20,9 +28,10 @@ export const profile = {
   githubLabel: "github.com/jakech-sys",
   linkedinLabel: "linkedin.com/in/john-akech",
   portraitCaption: "MSIT · CMU AFRICA",
-  get degreeAbbreviation() { return education[0]?.abbreviation ?? ""; },
+  get degreeAbbreviation() {
+    return education[0]?.abbreviation ?? "";
+  },
 };
-
 
 // Compatibility export; edit skills.ts for technical focus areas.
 export { focusAreas } from "./skills";

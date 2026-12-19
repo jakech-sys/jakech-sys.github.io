@@ -9,12 +9,12 @@ import { getCollection } from "@/lib/content";
 
 const navItems = [
   { to: "/", label: "Home", visible: true },
-  { to: "/about", label: "About", visible: true },
-  { to: "/projects", label: "Projects", visible: getCollection("projects").length > 0 },
-  { to: "/labs", label: "Engineering Lab", visible: getCollection("labs").length > 0 },
-  { to: "/notes", label: "Engineering Notes", visible: getCollection("notes").length > 0 },
-  { to: "/resume", label: "Résumé", visible: true },
-  { to: "/contact", label: "Contact", visible: true },
+  { to: "/about/", label: "About", visible: true },
+  { to: "/projects/", label: "Projects", visible: getCollection("projects").length > 0 },
+  { to: "/labs/", label: "Engineering Lab", visible: getCollection("labs").length > 0 },
+  { to: "/notes/", label: "Engineering Notes", visible: getCollection("notes").length > 0 },
+  { to: "/resume/", label: "Résumé", visible: true },
+  { to: "/contact/", label: "Contact", visible: true },
 ] as const;
 export function SocialLinks() {
   return (
@@ -78,9 +78,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="site-header">
         <div className="site-container header-inner">
           <Link to="/" className="brand" aria-label={`${profile.name} home`}>
-            <span className="monogram"><BrandMark /></span>
+            <span className="monogram">
+              <BrandMark />
+            </span>
             <span className="brand-name">
-              {profile.name.toUpperCase()}<span>ENGINEERING PORTFOLIO</span>
+              {profile.name.toUpperCase()}
+              <span>ENGINEERING PORTFOLIO</span>
             </span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -152,7 +155,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="site-container footer-top">
           <div>
             <Link to="/" className="footer-name">
-              {profile.name}<span className="text-primary">.</span>
+              {profile.name}
+              <span className="text-primary">.</span>
             </Link>
             <p>{profile.headline}</p>
           </div>
@@ -165,7 +169,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="site-container footer-bottom">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>
+            © {new Date().getFullYear()} {profile.name}
+          </span>
           <span>Thoughtful systems. Continuous learning.</span>
         </div>
       </footer>

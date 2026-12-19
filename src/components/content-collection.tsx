@@ -76,10 +76,10 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
                 <Link
                   to={
                     kind === "projects"
-                      ? "/projects/$slug"
+                      ? "/projects/$slug/"
                       : kind === "labs"
-                        ? "/labs/$slug"
-                        : "/notes/$slug"
+                        ? "/labs/$slug/"
+                        : "/notes/$slug/"
                   }
                   params={{ slug: entry.slug }}
                   className="entry-title"

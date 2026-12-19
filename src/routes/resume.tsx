@@ -10,11 +10,7 @@ import { getCollection } from "@/lib/content";
 import { VerifiedCredentials } from "@/components/verified-credentials";
 export const Route = createFileRoute("/resume")({
   head: () =>
-    pageHead(
-      pageContent.resume.metadata.title,
-      pageContent.resume.metadata.description,
-      "/resume",
-    ),
+    pageHead(pageContent.resume.metadata.title, pageContent.resume.metadata.description, "/resume"),
   component: Resume,
 });
 function Resume() {
@@ -39,7 +35,8 @@ function Resume() {
         </div>
       </div>
       <h1 className="page-title">
-        {profile.name}<span className="text-primary">.</span>
+        {profile.name}
+        <span className="text-primary">.</span>
       </h1>
       <p className="resume-headline">{profile.headline}</p>
       <p className="text-muted-foreground">{profile.location}</p>

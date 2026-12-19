@@ -40,7 +40,8 @@ function Index() {
             <h1>
               <span className="hero-greeting">Hello, I’m</span>
               <span className="name">
-                {profile.name}<span className="text-foreground">.</span>
+                {profile.name}
+                <span className="text-foreground">.</span>
               </span>
             </h1>
             <p className="hero-headline">{profile.headline}</p>
@@ -50,14 +51,14 @@ function Index() {
             <div className="hero-actions">
               {hasProjects ? (
                 <Button asChild>
-                  <Link to="/projects">
+                  <Link to="/projects/">
                     Explore My Work
                     <ArrowRight />
                   </Link>
                 </Button>
               ) : (
                 <Button asChild>
-                  <Link to="/resume">
+                  <Link to="/resume/">
                     View My Résumé
                     <ArrowRight />
                   </Link>
@@ -79,15 +80,11 @@ function Index() {
                 </Button>
               )}
             </div>
-            <Link to="/contact" className="text-link hero-contact">
+            <Link to="/contact/" className="text-link hero-contact">
               Let’s talk about internship opportunities <ArrowUpRight size={15} />
             </Link>
           </div>
-          {profile.photo ? (
-            <ProfilePortrait framed />
-          ) : (
-            <DirectionMap />
-          )}
+          {profile.photo ? <ProfilePortrait framed /> : <DirectionMap />}
         </div>
         <div className="hero-facts">
           <span>
@@ -107,12 +104,14 @@ function Index() {
       <section className="site-container portfolio-guide" aria-labelledby="guide-heading">
         <div className="guide-intro">
           <p className="eyebrow">{pageContent.index.guideEyebrow}</p>
-          <h2 id="guide-heading">{pageContent.index.sectionTitle}<span className="text-primary">.</span>
+          <h2 id="guide-heading">
+            {pageContent.index.sectionTitle}
+            <span className="text-primary">.</span>
           </h2>
           <p>{pageContent.index.guideIntroduction}</p>
         </div>
         <div className="guide-links">
-          <Link to="/about" className="guide-link">
+          <Link to="/about/" className="guide-link">
             <span className="guide-number">01</span>
             <div>
               <h3>Background & approach</h3>
@@ -128,7 +127,7 @@ function Index() {
             </div>
             <ArrowUpRight size={20} />
           </a>
-          <Link to="/resume" className="guide-link">
+          <Link to="/resume/" className="guide-link">
             <span className="guide-number">03</span>
             <div>
               <h3>Professional profile</h3>
@@ -145,7 +144,7 @@ function Index() {
             <p className="eyebrow">{pageContent.index.approachEyebrow}</p>
             <h2>Understanding what’s underneath.</h2>
             <p>{pageContent.index.approachDescription}</p>
-            <Link to="/about" className="text-link">
+            <Link to="/about/" className="text-link">
               My approach to engineering
               <ArrowUpRight size={15} />
             </Link>
@@ -154,7 +153,7 @@ function Index() {
             <p className="eyebrow">{pageContent.index.opportunitiesEyebrow}</p>
             <h2>Have an opportunity in mind?</h2>
             <p>{pageContent.index.opportunitiesDescription}</p>
-            <Link to="/contact" className="text-link">
+            <Link to="/contact/" className="text-link">
               Let’s connect <ArrowUpRight size={15} />
             </Link>
           </div>

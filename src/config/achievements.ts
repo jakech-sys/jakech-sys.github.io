@@ -6,5 +6,4 @@ export interface Achievement {
   verificationUrl?: string;
 }
 
-
 export const achievements: Achievement[] = [];

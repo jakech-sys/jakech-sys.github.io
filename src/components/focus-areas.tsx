@@ -20,7 +20,7 @@ export function FocusAreas({ detailed = false }: { detailed?: boolean }) {
           </h2>
         </div>
         {!detailed && (
-          <Link to="/about" className="text-link">
+          <Link to="/about/" className="text-link">
             More about me <ArrowUpRight size={16} />
           </Link>
         )}

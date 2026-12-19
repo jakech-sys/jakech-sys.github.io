@@ -63,14 +63,14 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
     .slice(0, 3);
   const destination =
     entry.kind === "projects"
-      ? "/projects/$slug"
+      ? "/projects/$slug/"
       : entry.kind === "labs"
-        ? "/labs/$slug"
-        : "/notes/$slug";
+        ? "/labs/$slug/"
+        : "/notes/$slug/";
   return (
     <article className="site-container page-content">
       <Link
-        to={entry.kind === "projects" ? "/projects" : entry.kind === "labs" ? "/labs" : "/notes"}
+        to={entry.kind === "projects" ? "/projects/" : entry.kind === "labs" ? "/labs/" : "/notes/"}
         className="text-link"
       >
         <ArrowLeft size={16} />

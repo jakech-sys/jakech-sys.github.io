@@ -8,11 +8,7 @@ import { profile } from "@/config/profile";
 import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/about")({
   head: () =>
-    pageHead(
-      pageContent.about.metadata.title,
-      pageContent.about.metadata.description,
-      "/about",
-    ),
+    pageHead(pageContent.about.metadata.title, pageContent.about.metadata.description, "/about"),
   component: About,
 });
 function About() {
@@ -20,7 +16,9 @@ function About() {
     <>
       <section className="site-container page-content about-intro">
         <p className="eyebrow">{pageContent.about.eyebrow}</p>
-        <h1 className="page-title">{pageContent.about.title}<span className="text-primary">.</span>
+        <h1 className="page-title">
+          {pageContent.about.title}
+          <span className="text-primary">.</span>
         </h1>
         <div className="about-layout">
           <div className="about-copy">
