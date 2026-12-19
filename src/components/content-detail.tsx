@@ -127,12 +127,7 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
       <div className="article-links">
         {entry.report && (
           <Button variant="outline" asChild>
-            <a
-              href={entry.report}
-              {...(entry.report.startsWith("https://")
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
+            <a href={entry.report} target="_blank" rel="noopener noreferrer">
               View project report
               <ArrowUpRight />
             </a>

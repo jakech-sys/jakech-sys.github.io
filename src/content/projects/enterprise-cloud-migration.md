@@ -7,7 +7,7 @@ categories: [Cloud Computing, Infrastructure, Kubernetes]
 status: Completed
 order: 1
 repository: https://github.com/saul888/Group3-Cloud-Migration-2026
-report: https://github.com/saul888/Group3-Cloud-Migration-2026/blob/main/docs/Group3_Final_Report_PDF.pdf
+report: /documents/enterprise-cloud-migration-project.pdf
 ---
 
 ## Objective

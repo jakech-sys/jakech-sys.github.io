@@ -94,8 +94,8 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
                   <a
                     href={entry.report}
                     className="text-link"
-                    target={entry.report.startsWith("https://") ? "_blank" : undefined}
-                    rel={entry.report.startsWith("https://") ? "noopener noreferrer" : undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     View project report
                     <ArrowUpRight size={15} />
