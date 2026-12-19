@@ -2,22 +2,22 @@
 
 An independently maintained professional portfolio for John Akech, an MSIT Professional Track student at Carnegie Mellon University Africa, Kigali, Rwanda, expected graduation 2028.
 
-**Infrastructure Engineering | Cloud & Distributed Systems**
+**Aspiring Infrastructure and Platform Engineer | Intelligent Computing Systems**
 
-The site supports Summer 2027 internship applications and ongoing publication of authentic projects, laboratory documentation, and engineering notes. It does not claim experience or qualifications that have not been supplied.
+John Akech is an MSIT student at Carnegie Mellon University Africa preparing for infrastructure, cloud, networking, and platform engineering internships. His technical interests include the infrastructure and operational practices behind intelligent agent systems. The site supports ongoing publication of authentic projects, laboratory documentation, and engineering notes; it does not claim experience or qualifications that have not been supplied.
 
-Production destination: **https://jakech-sys.github.io**. This is a configured destination, not a claim that deployment has occurred. The future domain `johnakec.dev` is not configured or assumed registered.
+Production destination: **https://jakech.me**. The GitHub Actions workflow deploys the static site to GitHub Pages on updates to `main`.
 
 ## Design and integrity
 
-- Restrained navy, charcoal, off-white, slate, and teal; Inter and JetBrains Mono, with local fallback fonts.
+- An architectural/editorial visual system with porcelain, deep navy, slate, and teal theme tokens; system fonts keep rendering and delivery independent.
 - Shared compact navigation, an original JA monogram and favicon, keyboard controls, and light/dark themes.
-- A meaningful technical-direction diagram, not an architecture claim about a completed project.
-- Technology lists represent interests. Optional skills have explicit evidence levels.
+- A conceptual engineering landscape connects infrastructure foundations, cloud platforms, agent systems, and reliable operations; it is not presented as a completed system.
+- Seven technical focus areas represent interests, not experience. Optional skills have explicit evidence levels.
 - Empty projects, labs, and notes have no navigation links or static collection exports.
 - No fabricated employment, certifications, projects, posts, statistics, or portraits.
 - No contact form, database, authentication, trackers, paid APIs, or hosting-service dependency at runtime.
-- John's supplied portrait is displayed on the home and contact pages. A real résumé PDF can be added later; unavailable downloads remain hidden.
+- The authorized portrait is self-hosted in `public/images/`. A real résumé PDF can be added later; unavailable downloads remain hidden.
 
 ## Architecture
 
@@ -46,38 +46,89 @@ Markdown source directories are not imported into browser modules. Draft bodies 
 .github/workflows/deploy.yml     Validation and GitHub Pages deployment
 scripts/content.ts              Markdown validation, manifest and sitemap
 scripts/prepare-pages.ts        Complete static artifact, .nojekyll, 404.html
-src/config/profile.ts           Identity, education, contact and focus areas
-src/config/credentials.ts       Optional verified skills/experience/credentials
+src/config/profile.ts           Identity, contact, links, portrait and résumé path
+src/config/education.ts         Education history
+src/config/skills.ts            Technical interests, agent lifecycle, and evidence-classified skills
+src/config/{experience,certifications,achievements}.ts
+                                Optional verified professional information
+src/config/page-content.ts      Editable page prose and metadata
 src/content/{projects,labs,notes}/*.md
 src/content/published.json      Generated published content; do not hand-edit
+docs/content-templates/         Unpublished project, lab and note starters
 src/components/                 Shared presentation and Markdown rendering
-src/routes/                     Home, about, résumé, contact, collections, details
+src/routes/                     File-based home, about, résumé, contact, collections, details
 src/lib/                        Content schema, lookups and metadata helpers
 src/styles.css                  Theme tokens, layout, print/reduced-motion rules
 src/test/                       Integrity, routing and publishing tests
-public/                         Favicon, sitemap, robots, images and documents
+public/images/brand/            John Akech wordmark logo
+public/                         Favicon, generated sitemap/robots, images and documents
+public/CNAME                    Generated from the canonical site origin
 vite.config.ts                  Explicit static paths and Pages configuration
-docs/verification.md            Observed checks and release limitations
-roadmap.md                      Remaining release tasks
 ```
 
 Empty directories need not be committed; content validation creates collection directories as necessary. Professional experience and certifications use typed configuration, not currently Markdown.
 
+TanStack Start uses file-based routing: each `.tsx` file in `src/routes/` defines a route, while `src/routes/__root.tsx` provides the shared shell. `src/routeTree.gen.ts` is generated; do not edit it manually.
+
+## Technical direction
+
+The About page presents seven technical focus areas. The first six remain centered on computing systems, cloud and distributed systems, networking and cybersecurity, software and automation, containers, and reliability. The seventh, **AI Agents & Agentic Systems Engineering**, frames agent development as an infrastructure and operations discipline rather than a generic AI category.
+
+The agent lifecycle is maintained once in `src/config/skills.ts` and organized as:
+
+1. **Development & Evaluation — Build:** agent architecture and orchestration, agent frameworks and tooling, multi-agent coordination, tool integration, Kubernetes diagnostics, testing, and task/response evaluation.
+2. **Deployment & Scalability — Deploy and Scale:** managed and containerized runtimes, sessions and memory, Kubernetes integrations, and scale. Google Cloud Agent Runtime, GKE, and Cloud Run are examples of vendor-specific options, not requirements for agent engineering. MCP is a standardized integration mechanism for connecting applications with tools and external systems; MCP does not itself grant safe access. Authentication, authorization, scoped permissions, and policy enforcement remain necessary.
+3. **Security & Governance — Govern:** workload identity, SPIFFE, Zero Trust, keyless authentication, least privilege, tool policy, auditability, and human oversight. Governance is part of dependable system design.
+4. **Observability & Optimization — Optimize:** agent and tool-call traces, evaluation, latency and token budgets, cost, documentation, and operational reliability. These extend established platform, reliability, and observability practices.
+
+The homepage summarizes the lifecycle in the engineering landscape. The About page contains the full stage descriptions and concept lists, available through keyboard-accessible disclosures. The résumé summarizes the area without duplicating its entire taxonomy. All seven domains are labeled **Technical interest**, while `technicalSkills` remains a separate evidence-classified list. Do not describe a listed interest as current learning, hands-on experience, or demonstrated competence unless there is evidence.
+
+The names **Agent Development Kit (ADK)**, **Google Agents CLI**, **Agent Runtime**, **Agent Identity**, **Agent Gateway**, **Memory Bank**, **Google Kubernetes Engine (GKE)**, and **Google Cloud Run** refer to Google-specific products or tools. Agent patterns, MCP, Kubernetes, SPIFFE, and OpenTelemetry are independent concepts or projects; no single vendor stack is required.
+
+### Established visual system
+
+The interface retains its architectural/editorial identity, semantic theme tokens, system typography, and existing responsive breakpoints. Keep new layouts aligned to these roles rather than introducing one-off colors or decorative AI motifs.
+
+| Role             | Light     | Dark      |
+| ---------------- | --------- | --------- |
+| Page background  | `#F7F8F5` | `#101C29` |
+| Raised surface   | `#FFFFFF` | `#192B3B` |
+| Primary text     | `#132638` | `#EDF2F4` |
+| Secondary text   | `#4B6070` | `#A8BAC8` |
+| Action and focus | `#006D77` | `#65D4C5` |
+| Subtle surface   | `#EEF2F0` | `#142433` |
+| Input boundary   | `#718589` | `#7891A4` |
+
+Display text uses Georgia, body copy uses system UI fonts, and technical labels use system monospace fonts. Do not add a remote font dependency. The core text-color pairs were previously measured above WCAG AA contrast for normal text; recheck after changing tokens. Focus visibility, contrast, keyboard access, semantic headings, touch targets, reduced motion, and print behavior must be retained. No full WCAG conformance claim is made.
+
+The header wordmark is the local SVG at `public/images/brand/john-akech-logo.svg`; the small browser icon remains `public/favicon.svg`. Use the source taxonomy in `src/config/skills.ts` for interests and the semantic CSS variables in `src/styles.css` for styling.
+
+### Official technical references
+
+- [Agent Development Kit](https://google.github.io/adk-docs/) — agent frameworks, workflows, tools, evaluation, and tracing.
+- [Google Agents CLI](https://google.github.io/agents-cli/) — development, evaluation, deployment, and observability lifecycle tooling.
+- [Google Cloud Agent Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime), [Cloud Run](https://cloud.google.com/run/docs/overview/what-is-cloud-run), and [Google Kubernetes Engine](https://cloud.google.com/kubernetes-engine/docs) — examples of managed, serverless, and Kubernetes deployment options.
+- [Google Cloud agent platform overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview) — product-specific Agent Identity, Agent Gateway, and Memory Bank capabilities.
+- [Model Context Protocol](https://modelcontextprotocol.io/introduction) and its [authorization guidance](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/authorization) — standardized integrations do not replace authentication or access-control design.
+- [SPIFFE](https://spiffe.io/docs/latest/spiffe-about/overview/) — workload identity and short-lived identity documents.
+- [Kubernetes authorization](https://kubernetes.io/docs/reference/access-authn-authz/authorization/) — API access-control concepts.
+- [OpenTelemetry](https://opentelemetry.io/docs/) and [Google Cloud agent observability](https://docs.cloud.google.com/stackdriver/docs/observability/agent-observability) — vendor-neutral instrumentation concepts and a vendor-specific observability implementation.
+
 ## Prerequisites and installation
 
-- Node.js 22 LTS with npm, Git, and optionally VS Code.
-- Bun 1.4.5 for reproducible installation from the committed `bun.lock` (also used by CI).
+- Node.js 22 LTS (includes npm), Git, and Git Bash on Windows.
+- Bun 1.4.5 for reproducible installation from the committed `bun.lock` (the same version is used by CI).
 
-```sh
+In Windows Git Bash:
+
+```bash
 git clone https://github.com/jakech-sys/jakech-sys.github.io.git
 cd jakech-sys.github.io
 bun install --frozen-lockfile
 npm run dev
 ```
 
-The clone command applies after this source has been placed in the owner’s repository. Use the actual source repository URL if different. Follow the local server URL printed in your terminal.
-
-An npm-only workstation can use `npm install` instead; this resolves dependencies without using `bun.lock`, so it is not identical to the locked CI install. Keep one authoritative lockfile; do not casually replace it. No Lovable subscription is needed to edit, run, publish content, or deploy this repository.
+Open the local URL printed by Vite. Use `bun install --frozen-lockfile` for setup; avoid `npm install`, which does not install from the committed Bun lockfile.
 
 ## Available scripts
 
@@ -93,6 +144,8 @@ An npm-only workstation can use `npm install` instead; this resolves dependencie
 | `npm run build`                  | Validate content, then production build                         |
 | `npm run build:dev`              | Build using development mode                                    |
 | `npm run pages:prepare`          | Require complete prerendered HTML, create `dist-pages`          |
+| `npm run build:pages`            | Build and prepare the GitHub Pages artifact used by CI          |
+| `npm run assets:verify`          | Check that the authorized local portrait is available           |
 | `npm run preview`                | Vite preview; not a replacement for testing the static artifact |
 
 ## Everyday development
@@ -104,7 +157,8 @@ An npm-only workstation can use `npm install` instead; this resolves dependencie
 5. Commit and push to `main`; the workflow validates and deploys approved changes.
 6. Verify the updated public site and direct page refreshes.
 
-Keep generated `published.json` and `public/sitemap.xml` consistent with content when committing; CI regenerates them too.
+The content script regenerates `published.json`, `public/sitemap.xml`, `public/robots.txt`, and `public/CNAME`. Do not edit these outputs manually; run content validation and include its generated results with content changes.
+This root README is the canonical setup, maintenance, design, and release guide. The three Markdown files in `docs/content-templates/` are reusable authoring starters, and Markdown under `src/content/` is the content system's source format; neither is duplicate documentation.
 
 ## Add projects, labs, and engineering notes
 
@@ -114,7 +168,15 @@ Create a `.md` file in the appropriate directory:
 - `src/content/labs/` → `/labs/<slug>`
 - `src/content/notes/` → `/notes/<slug>`
 
-The following is a **documentation template**, not a public portfolio entry. Replace the title, summary, date, and body with authentic information before publishing.
+Start from the matching unpublished template in `docs/content-templates/`:
+
+```bash
+cp docs/content-templates/project.md src/content/projects/my-project.md
+cp docs/content-templates/lab.md src/content/labs/my-lab.md
+cp docs/content-templates/note.md src/content/notes/my-note.md
+```
+
+Each template has `published: false` and sections for documenting actual objectives, architecture, implementation, engineering decisions, security, testing, results, troubleshooting, limitations, lessons, and references. Replace the title, summary, slug, date, categories, and body with authentic details before publishing. The following metadata example is a **schema reference**, not a public portfolio entry.
 
 ```yaml
 ---
@@ -148,14 +210,14 @@ Use an exported SVG/PNG/WebP architecture diagram with Markdown image syntax; ex
 
 ## Update professional information
 
-Edit `src/config/profile.ts` for headline, education, graduation, location, availability, GitHub/LinkedIn links, email, photo, and résumé PDF. Focus-area labels and topic lists are there too. Longer prose and some displayed identity strings remain in the page files; update those intentionally when identity changes.
+Edit `src/config/profile.ts` for headline, location, availability, GitHub/LinkedIn links, email, and résumé PDF. Update education in `src/config/education.ts`, focus areas and technical skills in `src/config/skills.ts`, and prose/metadata in `src/config/page-content.ts`.
 
-Add verified entries to arrays in `src/config/credentials.ts`:
+Add authentic, verified entries to the relevant files:
 
-- `technicalSkills`: name, one of `Technical interest`, `Currently learning`, `Hands-on experience`, `Demonstrated competence`, optional supporting URL.
-- `experience`: organization, position, employment type, location, dates, responsibilities, contributions, technologies, accomplishments.
-- `certifications`: name, issuer, dates, optional verification URL, publicly appropriate credential ID and badge.
-- `achievements`: title, organization, date, description and optional supporting URL.
+- `src/config/skills.ts`: `technicalSkills` with a level of `Technical interest`, `Currently learning`, `Hands-on experience`, or `Demonstrated competence`, and optional evidence URL.
+- `src/config/experience.ts`: organization, position, employment type, location, dates, responsibilities, contributions, technologies, and accomplishments.
+- `src/config/certifications.ts`: name, issuer, dates, optional verification URL, public credential ID, and badge.
+- `src/config/achievements.ts`: title, organization, date, description, and optional supporting URL.
 
 These sections automatically appear on the résumé when populated, with no presentation changes. Use ISO dates, HTTPS verification links, and evidence appropriate to the stated skill level. This typed configuration is checked by TypeScript, not the Markdown validator. Do not publish private credential identifiers. Course completion is not an industry certification.
 
@@ -163,7 +225,7 @@ These sections automatically appear on the résumé when populated, with no pres
 
 Place a genuine PDF at `public/documents/john-akech-resume.pdf` and set `resumePdf` to `/documents/john-akech-resume.pdf`. Both home and résumé download actions become visible. Replace the file at the same path for later revisions. The web résumé has print-friendly formatting; it is not a fabricated PDF.
 
-The supplied portrait is referenced through `src/assets/john-akech-portrait.jpg.asset.json`. The profile configuration resolves its URL against a public asset-serving origin so it also loads on GitHub Pages. To replace it, upload the new consented photograph to Lovable Assets and update that import. For fully self-hosted images, place the photograph under `public/images/` and set `photo` to its `/images/...` path. Keep its size reasonable and test the crop at all screen sizes. If `photo` is empty, the technical-direction diagram remains visible.
+The authorized portrait is self-hosted at `public/images/profile/john-akech-portrait.jpg`, and `src/config/assets.ts` references it as `/images/profile/john-akech-portrait.jpg`. Replace that file with an authorized image to keep the same path. Builds verify the local file and do not download fallback assets; keep its size reasonable and check the crop at all screen sizes.
 
 For diagrams/screenshots, use compressed assets with descriptive filenames and Markdown alt text. `public/images/example.svg` is referenced as `/images/example.svg`, not `/public/images/example.svg`. Never include secrets or private account data in screenshots. Avoid hotlinking unstable external image sources.
 
@@ -214,17 +276,13 @@ The build job has read-only repository access; only deploy receives `pages: writ
 
 To roll back, identify the last successful deployment's commit. In your own local clone, revert the problematic change with a new commit (`git revert <bad-commit>`), resolve conflicts if necessary, then push to `main`. The pipeline validates and deploys that restored state. Do not force-push or rewrite published history. Verify the resulting live site, rather than treating a green workflow as proof of every user interaction.
 
-## Future custom domain
+## Custom domain
 
-Do not add `CNAME` or point canonical metadata at `johnakec.dev` until registration and ownership are verified.
-
-Once owned, follow GitHub's current **Managing a custom domain for your GitHub Pages site** and **Verifying your custom domain** documentation. Add the required ownership TXT record, configure the apex/`www` records using GitHub's current published values, then set the custom domain in Pages settings. Add a matching `public/CNAME` so future artifacts retain it. Enable **Enforce HTTPS** after GitHub provisions the certificate; confirm both domain variants resolve safely.
-
-Cloudflare can provide DNS optionally. Start with DNS-only records while verifying GitHub Pages and certificate provisioning; proxying is not a requirement. Remove conflicting records and retain ownership verification. Update `profile.siteUrl`, the origin in `scripts/content.ts`, and `public/robots.txt` together; regenerate the sitemap, rebuild, and verify canonical URLs. The current origin is intentionally `https://jakech-sys.github.io`.
+`https://jakech.me` is the canonical origin in `src/config/site.ts`. Content validation derives `public/CNAME`, the sitemap, and robots sitemap URL from this value. Do not edit those generated files directly. If the domain changes, update the configured origin, run `npm run content:validate`, rebuild, and verify Pages settings, DNS, HTTPS, canonical URLs, and direct page refreshes.
 
 ## Security, privacy, and accessibility
 
-No visitor data is collected by application code. External fonts request Google-hosted font styles/files and can reveal visitor IP addresses to that provider; self-host fonts if stricter privacy/offline support is required. Respect font licenses when doing so. External links use safe new-tab relationships. Markdown raw HTML is not enabled.
+No visitor data is collected by application code. Fonts use local system stacks, so pages do not request font files from a third party. External links use safe new-tab relationships. Markdown raw HTML is not enabled.
 
 GitHub Pages controls HTTPS and platform headers; this static repository cannot independently configure arbitrary server security headers, redirects, or authenticated private storage. Keep credentials out of all content and `public/`. Review dependency advisories regularly (`bun audit` or GitHub Dependabot) and preserve required dependency licenses. Do not treat tests as a security audit.
 
@@ -243,4 +301,4 @@ Future APIs or a CMS should replace the content lookup boundary without mixing s
 
 ## Release status
 
-See [docs/verification.md](docs/verification.md) for the checks actually performed and limitations. GitHub Pages deployment and a production static-artifact browser check require the owner's repository/workflow run. No deployment, Lighthouse score, full accessibility audit, or security certification is claimed.
+The configured production destination is **https://jakech.me**. The workflow deploys on pushes to `main`; check the latest Actions run and inspect the deployed pages after each release. No Lighthouse score, full accessibility audit, or security certification is claimed. No work in this update is committed, pushed, or deployed.

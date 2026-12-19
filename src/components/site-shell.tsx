@@ -1,4 +1,4 @@
-import { BrandMark } from "./profile-presentation";
+import { BrandLockup } from "./profile-presentation";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Github, Linkedin, Menu, X, ArrowUpRight, MapPin } from "lucide-react";
@@ -78,13 +78,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="site-header">
         <div className="site-container header-inner">
           <Link to="/" className="brand" aria-label={`${profile.name} home`}>
-            <span className="monogram">
-              <BrandMark />
-            </span>
-            <span className="brand-name">
-              {profile.name.toUpperCase()}
-              <span>ENGINEERING PORTFOLIO</span>
-            </span>
+            <BrandLockup className="brand-lockup" />
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             {navItems
@@ -172,7 +166,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
-          <span>Thoughtful systems. Continuous learning.</span>
+          <span>MSIT · Carnegie Mellon University Africa</span>
         </div>
       </footer>
     </div>

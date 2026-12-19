@@ -1,2 +1,2 @@
-// Canonical destination supplied by the owner. DNS/hosting setup is separate.
+// Canonical origin; content validation also derives the Pages CNAME from this value.
 export const site = { url: "https://jakech.me" };

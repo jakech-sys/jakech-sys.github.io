@@ -66,7 +66,7 @@ function Resume() {
           {focusAreas.map((area) => (
             <div key={area.id}>
               <h3>{area.title}</h3>
-              <p>{area.topics.join(" · ")}</p>
+              <p>{area.summary}</p>
             </div>
           ))}
         </div>

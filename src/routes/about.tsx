@@ -20,12 +20,21 @@ function About() {
           {pageContent.about.title}
           <span className="text-primary">.</span>
         </h1>
+        <p className="page-lead about-lead">{pageContent.about.introduction}</p>
         <div className="about-layout">
           <div className="about-copy">
-            <p>{pageContent.about.introduction}</p>
-            <p>{pageContent.about.interests}</p>
-            <p>{pageContent.about.careerDirection}</p>
-            <p>{pageContent.about.learningApproach}</p>
+            <section>
+              <p className="eyebrow">WHAT DRAWS ME TO SYSTEMS</p>
+              <p>{pageContent.about.interests}</p>
+            </section>
+            <section>
+              <h2>Where I hope to go</h2>
+              <p>{pageContent.about.careerDirection}</p>
+            </section>
+            <section>
+              <h2>How I am building a foundation</h2>
+              <p>{pageContent.about.learningApproach}</p>
+            </section>
             <Button variant="outline" asChild>
               <a href={profile.github} target="_blank" rel="noopener noreferrer">
                 Find me on GitHub
@@ -33,7 +42,22 @@ function About() {
               </a>
             </Button>
           </div>
-          <EducationSection compact />
+          <aside className="about-sidebar">
+            <EducationSection compact />
+            <section className="about-questions" aria-labelledby="questions-heading">
+              <p className="eyebrow" id="questions-heading">
+                QUESTIONS I WANT TO KEEP ASKING
+              </p>
+              <ul>
+                {pageContent.about.questions.map((question) => (
+                  <li key={question.topic}>
+                    <h3>{question.topic}</h3>
+                    <p>{question.prompt}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
         </div>
       </section>
       <FocusAreas detailed />

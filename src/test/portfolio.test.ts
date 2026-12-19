@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { profile } from "@/config/profile";
+import { focusAreas, technicalSkills } from "@/config/skills";
+import { portfolioAssets } from "@/config/assets";
+import { pageHead } from "@/lib/seo";
 import { validateEntry, readingTime } from "@/lib/content-schema";
 import { entries } from "@/lib/content";
 const metadata = {
@@ -28,6 +33,54 @@ describe("Professional integrity", () => {
   });
   it("uses the owner-supplied portfolio domain", () => {
     expect(profile.siteUrl).toBe("https://jakech.me");
+  });
+  it("uses the self-hosted authorized portrait", () => {
+    expect(profile.photo).toBe("/images/profile/john-akech-portrait.jpg");
+    expect(
+      existsSync(resolve(process.cwd(), "public/images/profile/john-akech-portrait.jpg")),
+    ).toBe(true);
+  });
+  it("uses the local portrait in absolute social metadata URLs", () => {
+    const metadata = pageHead("Home", "Portfolio introduction", "/", profile.photo).meta;
+    expect(metadata).toContainEqual({
+      property: "og:image",
+      content: "https://jakech.me/images/profile/john-akech-portrait.jpg",
+    });
+    expect(metadata).toContainEqual({
+      property: "og:image:alt",
+      content: "Portrait of John Akech",
+    });
+    expect(metadata).toContainEqual({
+      name: "twitter:image",
+      content: "https://jakech.me/images/profile/john-akech-portrait.jpg",
+    });
+  });
+  it("preserves the six infrastructure focus areas and classifies all seven as interests", () => {
+    expect(focusAreas.map((area) => area.id)).toEqual(["01", "02", "03", "04", "05", "06", "07"]);
+    expect(technicalSkills).toEqual([]);
+    expect(focusAreas[6].title).toBe("AI Agents & Agentic Systems Engineering");
+  });
+  it("groups agent engineering topics across the four requested lifecycle stages", () => {
+    const agentFocus = focusAreas[6];
+    if (!("stages" in agentFocus))
+      throw new Error("Agent focus area must define lifecycle stages.");
+    expect(agentFocus.stages.map((stage) => stage.action)).toEqual([
+      "Build",
+      "Deploy & Scale",
+      "Govern",
+      "Optimize",
+    ]);
+    expect(agentFocus.stages[0].topics).toContain("LLM-as-a-Judge evaluation");
+    expect(agentFocus.stages[1].topics).toContain("Model Context Protocol (MCP)");
+    expect(agentFocus.stages[1].description).toContain("authentication, authorization");
+    expect(agentFocus.stages[2].topics).toContain(
+      "Secure Production Identity Framework for Everyone (SPIFFE)",
+    );
+    expect(agentFocus.stages[3].topics).toContain("OpenTelemetry");
+  });
+  it("serves the named portfolio logo from the local brand-assets directory", () => {
+    expect(portfolioAssets.logo).toBe("/images/brand/john-akech-logo.svg");
+    expect(existsSync(resolve(process.cwd(), "public", portfolioAssets.logo.slice(1)))).toBe(true);
   });
 });
 describe("Publishing validation", () => {

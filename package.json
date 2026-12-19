@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "dev:local": "tsx scripts/independent.ts dev",
-    "assets:local": "tsx scripts/local-assets.ts",
+    "assets:verify": "tsx scripts/verify-assets.ts",
     "build:pages": "tsx scripts/independent.ts build",
     "build": "vite build",
     "build:dev": "vite build --mode development",

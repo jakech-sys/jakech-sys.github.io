@@ -22,7 +22,7 @@ export const profile = {
   github: "https://github.com/jakech-sys",
   linkedin: "https://www.linkedin.com/in/john-akech/",
   siteUrl: site.url,
-  email: "",
+  email: "johnakec12@gmail.com",
   resumePdf: "",
   photo: portfolioAssets.portrait,
   githubLabel: "github.com/jakech-sys",

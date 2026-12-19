@@ -2,8 +2,8 @@
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloadPortrait } from "../../scripts/local-assets";
+import { afterEach, describe, expect, it } from "vitest";
+import { verifyLocalPortrait } from "../../scripts/verify-assets";
 import { generateContent } from "../../scripts/content";
 
 const roots: string[] = [];
@@ -29,30 +29,15 @@ describe("Independent maintenance", () => {
       "https://jakech.me/about",
     );
   });
-  it("preserves an owner-provided local portrait without downloading or overwriting it", async () => {
+  it("preserves an owner-provided local portrait", () => {
     const destination = join(root(), "portrait.jpg");
     writeFileSync(destination, "OWNER_PHOTO");
-    const fetcher = vi.fn<typeof fetch>();
-    await downloadPortrait(destination, fetcher);
-    expect(fetcher).not.toHaveBeenCalled();
+    verifyLocalPortrait(destination);
     expect(readFileSync(destination, "utf8")).toBe("OWNER_PHOTO");
   });
-  it("stores a successful image download in the independent artifact", async () => {
-    const destination = join(root(), "images/profile/portrait.jpg");
-    const fetcher = vi
-      .fn<typeof fetch>()
-      .mockResolvedValue(
-        new Response("IMAGE_BYTES", { headers: { "content-type": "image/jpeg" } }),
-      );
-    await downloadPortrait(destination, fetcher);
-    expect(readFileSync(destination, "utf8")).toBe("IMAGE_BYTES");
-  });
-  it("refuses a failed download rather than shipping a login page as the portrait", async () => {
-    const fetcher = vi
-      .fn<typeof fetch>()
-      .mockResolvedValue(new Response("LOGIN", { headers: { "content-type": "text/html" } }));
-    await expect(downloadPortrait(join(root(), "portrait.jpg"), fetcher)).rejects.toThrow(
-      "Portrait download failed",
+  it("fails clearly when the authorized local portrait is missing", () => {
+    expect(() => verifyLocalPortrait(join(root(), "missing-portrait.jpg"))).toThrow(
+      "builds do not fetch external assets",
     );
   });
 });

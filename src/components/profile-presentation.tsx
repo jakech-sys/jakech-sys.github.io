@@ -33,11 +33,23 @@ export function ProfilePortrait({ framed = false }: { framed?: boolean }) {
 export function BrandMark({ className }: { className?: string }) {
   return (
     <img
-      src={portfolioAssets.logo}
+      src="/favicon.svg"
       alt=""
       aria-hidden="true"
       width={40}
       height={40}
+      className={className}
+    />
+  );
+}
+export function BrandLockup({ className }: { className?: string }) {
+  return (
+    <img
+      src={portfolioAssets.logo}
+      alt=""
+      aria-hidden="true"
+      width={240}
+      height={43}
       className={className}
     />
   );

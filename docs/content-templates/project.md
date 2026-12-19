@@ -1,27 +1,60 @@
 ---
-title: Replace with your actual project title
-slug: replace-with-your-project-slug
-summary: Replace with an accurate project summary.
+title: Replace with the actual project title
+slug: replace-with-project-slug
+summary: Replace with an accurate one-sentence summary.
 published: false
-date: "2026-12-17"
+date: "2026-12-19"
 categories: [Infrastructure]
 status: Planned
-# repository: https://github.com/jakech-sys/your-repository
+# repository: https://github.com/your-account/your-repository
+# demo: https://your-real-demo.example
 # cover: /images/projects/your-project/architecture.png
 ---
 
-## Problem and objective
+## Objective
 
-Describe the real problem and what you intend to accomplish.
+Describe the real problem, intended outcome, and scope. Keep planned work distinct from work completed.
 
-## Architecture and decisions
+## Architecture
 
-Explain your own design and trade-offs. Include an authentic diagram if available.
+Explain the actual design and how its components interact. Add an authentic diagram with useful alt text if available.
 
-## Implementation and verification
+## Environment
 
-Document only the work you actually performed and checks you actually ran.
+Record operating system, tools, versions, and relevant configuration.
 
-## Lessons and next steps
+## Implementation
 
-Record what you learned and what remains unfinished.
+Describe what you personally implemented. Link to code or commits where useful.
+
+## Engineering decisions
+
+Explain important choices, alternatives considered, and trade-offs.
+
+## Security considerations
+
+Describe relevant risks and mitigations, or state what was not assessed.
+
+## Testing and verification
+
+List checks you actually ran and their outcomes.
+
+## Actual results
+
+Report observed outcomes only. Do not estimate or invent metrics.
+
+## Troubleshooting
+
+Record real failures, diagnosis, and resolution.
+
+## Limitations
+
+State what remains incomplete or outside the project scope.
+
+## Lessons learned
+
+Summarize what you learned and reasonable next steps.
+
+## References
+
+Link to sources, documentation, and dependencies you used.
