@@ -844,32 +844,6 @@ main {
   gap: 7px;
   align-items: center;
 }
-.about-questions {
-  padding-left: 28px;
-  border-left: 1px solid var(--border);
-}
-.about-questions > .eyebrow {
-  margin-bottom: 15px;
-}
-.about-questions ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.about-questions li + li {
-  margin-top: 18px;
-}
-.about-questions h3 {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 650;
-}
-.about-questions li p {
-  margin-top: 3px;
-  color: var(--muted-foreground);
-  font-size: 13px;
-  line-height: 1.65;
-}
 .resume-page {
   max-width: 900px;
 }
@@ -1538,8 +1512,7 @@ main {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .education-block,
-  .about-questions {
+  .education-block {
     padding: 26px 0 0;
     border-left: 0;
     border-top: 1px solid var(--border);

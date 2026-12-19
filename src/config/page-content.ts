@@ -5,12 +5,6 @@ export const pageContent = {
       "I am a Master of Science in Information Technology student at Carnegie Mellon University Africa with interests in computing infrastructure, cloud technologies, distributed systems, and automation.",
     focus:
       "I am developing my technical foundation through graduate study, hands-on practice, and independent learning.",
-    approachEyebrow: "AN ENGINEERING PRINCIPLE",
-    approachDescription:
-      "My work should make clear what I tested, what I observed, and what still requires verification.",
-    opportunitiesEyebrow: "CONTACT",
-    opportunitiesDescription:
-      "I welcome conversations about infrastructure, cloud, networking, platform engineering, and the systems that support intelligent agents.",
     metadata: {
       title: "John AKECH | Infrastructure Engineering",
       description:
@@ -37,7 +31,7 @@ export const pageContent = {
   resume: {
     eyebrow: "PROFESSIONAL PROFILE",
     summary:
-      "Master of Science in Information Technology student at Carnegie Mellon University Africa developing a technical foundation in computing infrastructure, cloud technologies, distributed systems, and automation through graduate study, hands-on experimentation, and independent learning.",
+      "Master of Science in Information Technology student at Carnegie Mellon University Africa developing a technical foundation in computing infrastructure, cloud technologies, distributed systems, and automation through graduate study, hands-on practice, and independent learning.",
     metadata: {
       title: "Résumé | John AKECH",
       description:
