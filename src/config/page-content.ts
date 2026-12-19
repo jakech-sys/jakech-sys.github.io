@@ -1,9 +1,10 @@
 // Editable page prose and metadata. Layout/styling stay in routes and components.
 export const pageContent = {
   index: {
-    introduction: "I am pursuing an MSIT and building a foundation for infrastructure engineering.",
+    introduction:
+      "I am a Master of Science in Information Technology student at Carnegie Mellon University Africa with interests in computing infrastructure, cloud technologies, distributed systems, and automation.",
     focus:
-      "I am interested in how networks, cloud platforms, and operating systems provide the foundations for dependable services and intelligent agent systems.",
+      "I am developing my technical foundation through graduate study, hands-on practice, and independent learning.",
     approachEyebrow: "AN ENGINEERING PRINCIPLE",
     approachDescription:
       "My work should make clear what I tested, what I observed, and what still requires verification.",
@@ -11,50 +12,36 @@ export const pageContent = {
     opportunitiesDescription:
       "I welcome conversations about infrastructure, cloud, networking, platform engineering, and the systems that support intelligent agents.",
     metadata: {
-      title: "John Akech | Infrastructure, Platform & Agent Systems Engineering",
+      title: "John AKECH | Infrastructure Engineering",
       description:
-        "John Akech is an MSIT student at Carnegie Mellon University Africa exploring infrastructure, cloud, distributed systems, and agent systems engineering.",
+        "John AKECH is a Master of Science in Information Technology student at Carnegie Mellon University Africa developing a foundation in computing infrastructure, cloud technologies, distributed systems, and automation.",
     },
   },
   about: {
-    eyebrow: "ABOUT JOHN",
+    eyebrow: "ABOUT",
     introduction:
-      "I am pursuing the Master of Science in Information Technology Professional Track at Carnegie Mellon University Africa, where I am building a broad foundation in computing.",
+      "I am a Master of Science in Information Technology student in the Professional Track at Carnegie Mellon University Africa.",
     interests:
-      "I am interested in how decisions at one layer shape another: network behavior affects service reliability, while operational choices influence security and recovery. I want to understand those connections rather than treat each technology in isolation. I am also exploring how intelligent agents depend on these same foundations to operate responsibly.",
+      "I enjoy understanding how computing systems are built, deployed, secured, maintained, and improved. My current interests include cloud technologies, distributed systems, networking, infrastructure automation, containers, and agentic systems.",
     careerDirection:
-      "My immediate goal is to prepare for infrastructure, cloud, networking, or platform engineering internships, where I can learn from experienced teams and contribute carefully scoped work. Over time, I hope to explore the infrastructure and operational practices that make intelligent agent systems reliable and secure.",
+      "I am seeking Summer 2027 internship opportunities in infrastructure, cloud, or DevOps engineering. I want to contribute to practical work while learning from experienced engineers.",
     learningApproach:
-      "I approach new topics by asking how they work, testing assumptions where possible, and recording what I observe. I keep technical interests separate from skills I have demonstrated, and I want my practical understanding to grow through documented work.",
-    questions: [
-      {
-        topic: "Reliability",
-        prompt: "How do services behave when a component fails?",
-      },
-      {
-        topic: "Security",
-        prompt: "What should be protected, and how should access be limited?",
-      },
-      {
-        topic: "Maintainability",
-        prompt: "Can another person understand and operate the system?",
-      },
-    ],
+      "My graduate studies and independent work guide what I study next. I test ideas where possible and keep my technical interests separate from capabilities I have demonstrated.",
     metadata: {
-      title: "About John Akech | Infrastructure Engineering",
+      title: "About John AKECH | Infrastructure Engineering",
       description:
-        "Meet John Akech, an MSIT student at Carnegie Mellon University Africa exploring computing infrastructure, cloud platforms, distributed systems, and agent engineering.",
+        "Meet John AKECH, an MSIT student at Carnegie Mellon University Africa developing a foundation in computing infrastructure, cloud technologies, distributed systems, and automation.",
     },
-    title: "Curiosity, grounded in systems",
+    title: "About John AKECH",
   },
   resume: {
     eyebrow: "PROFESSIONAL PROFILE",
     summary:
-      "MSIT student at Carnegie Mellon University Africa with interests in computing infrastructure, cloud platforms, distributed systems, and agentic systems engineering. Focused on understanding how modern computing systems are built, connected, secured, automated, and operated at scale.",
+      "Master of Science in Information Technology student at Carnegie Mellon University Africa developing a technical foundation in computing infrastructure, cloud technologies, distributed systems, and automation through graduate study, hands-on experimentation, and independent learning.",
     metadata: {
-      title: "Résumé | John Akech",
+      title: "Résumé | John AKECH",
       description:
-        "John Akech's professional profile, MSIT education, and interests in infrastructure, platform, and agent systems engineering.",
+        "John AKECH's professional profile, MSIT education, and interests in infrastructure, cloud, distributed systems, and automation.",
     },
   },
   contact: {
@@ -62,10 +49,10 @@ export const pageContent = {
     introduction:
       "I welcome conversations about infrastructure engineering, cloud platforms, distributed systems, and the engineering foundations of intelligent agents.",
     metadata: {
-      title: "Contact | John Akech",
+      title: "Contact | John AKECH",
       description:
-        "Contact John Akech in Kigali, Rwanda about infrastructure, cloud, distributed systems, and platform engineering opportunities.",
+        "Contact John AKECH in Kigali, Rwanda about infrastructure, cloud, distributed systems, and platform engineering opportunities.",
     },
-    title: "Good conversations start here",
+    title: "Contact",
   },
 } as const;

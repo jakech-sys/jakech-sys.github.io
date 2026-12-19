@@ -75,27 +75,6 @@ function Index() {
         </dl>
       </section>
       <SystemsLandscape />
-      <section className="home-bottom">
-        <div className="site-container home-bottom-inner">
-          <div>
-            <p className="eyebrow">{pageContent.index.approachEyebrow}</p>
-            <h2>Evidence before claims.</h2>
-            <p>{pageContent.index.approachDescription}</p>
-            <Link to="/about/" className="text-link">
-              Read about my approach
-              <ArrowUpRight size={15} />
-            </Link>
-          </div>
-          <div>
-            <p className="eyebrow">{pageContent.index.opportunitiesEyebrow}</p>
-            <h2>Start a conversation.</h2>
-            <p>{pageContent.index.opportunitiesDescription}</p>
-            <Link to="/contact/" className="text-link">
-              Contact me <ArrowUpRight size={15} />
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

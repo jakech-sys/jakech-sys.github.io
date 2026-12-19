@@ -6,7 +6,7 @@ export const getEntry = (kind: ContentKind, slug: string) =>
   entries.find((entry) => entry.kind === kind && entry.slug === slug);
 export const collectionNames = {
   projects: "Projects",
-  labs: "Engineering Lab",
+  labs: "Labs",
   notes: "Engineering Notes",
 };
 export function headingId(text: string) {

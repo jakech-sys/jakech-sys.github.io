@@ -11,7 +11,7 @@ const navItems = [
   { to: "/", label: "Home", visible: true },
   { to: "/about/", label: "About", visible: true },
   { to: "/projects/", label: "Projects", visible: getCollection("projects").length > 0 },
-  { to: "/labs/", label: "Engineering Lab", visible: getCollection("labs").length > 0 },
+  { to: "/labs/", label: "Labs", visible: getCollection("labs").length > 0 },
   { to: "/notes/", label: "Engineering Notes", visible: getCollection("notes").length > 0 },
   { to: "/resume/", label: "Résumé", visible: true },
   { to: "/contact/", label: "Contact", visible: true },
@@ -150,7 +150,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div>
             <Link to="/" className="footer-name">
               {profile.name}
-              <span className="text-primary">.</span>
             </Link>
             <p>{profile.headline}</p>
           </div>

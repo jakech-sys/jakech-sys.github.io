@@ -6,8 +6,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/404")({
   head: () => {
     const head = pageHead(
-      "Page not found | John Akech",
-      "The requested page is not available on John Akech's engineering portfolio.",
+      "Page not found | John AKECH",
+      "The requested page is not available on John AKECH's engineering portfolio.",
       "/404",
     );
     return { ...head, meta: [...head.meta, { name: "robots", content: "noindex" }] };

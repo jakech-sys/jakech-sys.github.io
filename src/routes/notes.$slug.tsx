@@ -11,12 +11,12 @@ export const Route = createFileRoute("/notes/$slug")({
   head: ({ loaderData }) =>
     loaderData
       ? pageHead(
-          `${loaderData.title} | John Akech`,
+          `${loaderData.title} | John AKECH`,
           loaderData.summary,
           `/notes/${loaderData.slug}`,
           loaderData.cover,
         )
-      : pageHead("Entry unavailable | John Akech", "This entry is not available.", "/notes"),
+      : pageHead("Entry unavailable | John AKECH", "This entry is not available.", "/notes"),
   component: Detail,
 });
 function Detail() {

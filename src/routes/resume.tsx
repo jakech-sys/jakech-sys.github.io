@@ -34,10 +34,7 @@ function Resume() {
           </Button>
         </div>
       </div>
-      <h1 className="page-title">
-        {profile.name}
-        <span className="text-primary">.</span>
-      </h1>
+      <h1 className="page-title">{profile.name}</h1>
       <p className="resume-headline">{profile.headline}</p>
       <p className="text-muted-foreground">{profile.location}</p>
       <div className="resume-contact">
@@ -61,7 +58,7 @@ function Resume() {
         <EducationSection />
       </section>
       <section className="resume-section">
-        <h2>Technical interests & learning areas</h2>
+        <h2>Technical Interests &amp; Learning Areas</h2>
         <div className="resume-focus">
           {focusAreas.map((area) => (
             <div key={area.id}>

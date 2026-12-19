@@ -245,7 +245,7 @@ main {
 .hero-name {
   display: block;
   color: var(--primary);
-  font-size: clamp(54px, 7vw, 88px);
+  font-size: clamp(50px, 6vw, 72px);
   line-height: 0.98;
 }
 .hero-title .hero-headline {
@@ -1260,12 +1260,6 @@ main {
 .mobile-nav-link.active {
   color: var(--primary);
   font-weight: 600;
-}
-.focus-item {
-  transition: background 180ms ease;
-}
-.focus-item:hover {
-  background: var(--surface-subtle);
 }
 .resume-contact {
   font-size: 14px;

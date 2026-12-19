@@ -25,7 +25,7 @@ export function FocusAreas({ detailed = false }: { detailed?: boolean }) {
     <section className="focus-section site-container" aria-labelledby="focus-heading">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">THE FOUNDATIONS OF MODERN COMPUTING</p>
+          <p className="eyebrow">THE SYSTEMS BEHIND MODERN COMPUTING</p>
           <h2 id="focus-heading">Technical Focus Areas</h2>
         </div>
         {!detailed && (
@@ -36,14 +36,12 @@ export function FocusAreas({ detailed = false }: { detailed?: boolean }) {
       </div>
       <p className="section-intro">
         Exploring the interconnected disciplines behind reliable, secure, scalable, and intelligent
-        computing systems. These areas reflect my intellectual interests, ongoing technical
-        development, and long-term direction in infrastructure and platform engineering.
+        computing systems, with a long-term focus on infrastructure and platform engineering.
       </p>
       <div className={detailed ? "focus-grid detailed" : "focus-grid"}>
         {focusAreas.map((area) => {
           const Icon = icons[area.icon];
           const lifecycle = "stages" in area ? area.stages : undefined;
-          const topics = "topics" in area ? area.topics : undefined;
           return (
             <article
               className={`focus-item${lifecycle ? " focus-item-lifecycle" : ""}`}
@@ -84,7 +82,7 @@ export function FocusAreas({ detailed = false }: { detailed?: boolean }) {
                 </ol>
               ) : (
                 <div className="topic-list">
-                  {(detailed ? topics : getFocusAreaHighlights(area))?.map((topic) => (
+                  {getFocusAreaHighlights(area)?.map((topic) => (
                     <span key={topic}>{topic}</span>
                   ))}
                 </div>

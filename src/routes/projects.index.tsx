@@ -4,8 +4,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/projects/")({
   head: () =>
     pageHead(
-      "Projects | John Akech",
-      "Projects from John Akech's exploration of infrastructure engineering, cloud and distributed systems.",
+      "Projects | John AKECH",
+      "Engineering projects from John AKECH's infrastructure and cloud studies.",
       "/projects",
     ),
   component: Collection,

@@ -16,14 +16,17 @@ const metadata = {
   categories: ["Linux"],
 };
 describe("Professional integrity", () => {
-  it("preserves the required professional headline", () => {
+  it("uses the established personal name and headline", () => {
+    expect(profile.name).toBe("John AKECH");
     expect(profile.headline).toBe("Infrastructure Engineering | Cloud & Distributed Systems");
   });
   it("uses the supplied graduation year", () => {
     expect(profile.graduation).toBe(2028);
   });
   it("preserves the supplied internship availability", () => {
-    expect(profile.availability).toBe("Open to Summer 2027 Internship Opportunities");
+    expect(profile.availability).toBe(
+      "Open to Summer 2027 internship opportunities in infrastructure, cloud, and DevOps engineering",
+    );
   });
   it("does not expose an unavailable résumé download", () => {
     expect(profile.resumePdf).toBe("");
@@ -48,17 +51,33 @@ describe("Professional integrity", () => {
     });
     expect(metadata).toContainEqual({
       property: "og:image:alt",
-      content: "Portrait of John Akech",
+      content: "Portrait of John AKECH",
     });
     expect(metadata).toContainEqual({
       name: "twitter:image",
       content: "https://jakech.me/images/profile/john-akech-portrait.jpg",
     });
   });
-  it("preserves the six infrastructure focus areas and classifies all seven as interests", () => {
+  it("preserves all seven focus areas and classifies them as technical interests", () => {
     expect(focusAreas.map((area) => area.id)).toEqual(["01", "02", "03", "04", "05", "06", "07"]);
     expect(technicalSkills).toEqual([]);
     expect(focusAreas[6].title).toBe("AI Agents & Agentic Systems Engineering");
+  });
+  it("uses the authoritative capitalization and descriptions for the seven domains", () => {
+    expect(focusAreas.map((area) => area.title)).toEqual([
+      "Computing Systems & Infrastructure",
+      "Cloud & Distributed Systems",
+      "Networking & Cybersecurity",
+      "Software Engineering & Automation",
+      "Containers & Orchestration",
+      "Reliability & Observability",
+      "AI Agents & Agentic Systems Engineering",
+    ]);
+    expect(focusAreas[1].topics).toContain("Amazon Web Services (AWS)");
+    expect(focusAreas[2].topics).toContain("Zero Trust Architecture");
+    expect(focusAreas[3].topics).toContain("Infrastructure Automation");
+    expect(focusAreas[4].topics).toContain("Resource Management");
+    expect(focusAreas[5].topics).toContain("Performance Engineering");
   });
   it("groups agent engineering topics across the four requested lifecycle stages", () => {
     const agentFocus = focusAreas[6];
@@ -70,7 +89,7 @@ describe("Professional integrity", () => {
       "Govern",
       "Optimize",
     ]);
-    expect(agentFocus.stages[0].topics).toContain("LLM-as-a-Judge evaluation");
+    expect(agentFocus.stages[0].topics).toContain("LLM-as-a-Judge Evaluation");
     expect(agentFocus.stages[1].topics).toContain("Model Context Protocol (MCP)");
     expect(agentFocus.stages[1].description).toContain("authentication, authorization");
     expect(agentFocus.stages[2].topics).toContain(

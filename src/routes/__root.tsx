@@ -21,7 +21,7 @@ function NotFoundComponent() {
       <div>
         <p className="eyebrow">404</p>
         <h1 className="page-title">Page not found</h1>
-        <p className="page-lead">The page you're looking for doesn't exist or has been moved.</p>
+        <p className="page-lead">The page you are looking for does not exist or has been moved.</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -42,9 +42,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="site-container page-content">
       <div>
-        <h1 className="page-title">This page didn't load</h1>
+        <h1 className="page-title">This page did not load</h1>
         <p className="page-lead">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Something went wrong. Refresh the page or return to the home page.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <Button
@@ -74,18 +74,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "John Akech | Infrastructure Engineering" },
+      { title: "John AKECH | Infrastructure Engineering" },
       {
         name: "description",
         content:
-          "John Akech’s professional engineering portfolio: computing infrastructure, cloud technologies, and distributed systems.",
+          "John AKECH’s professional engineering portfolio: infrastructure engineering, cloud computing, distributed systems, and related technical interests.",
       },
-      { name: "author", content: "John Akech" },
-      { property: "og:title", content: "John Akech | Infrastructure Engineering" },
+      { name: "author", content: "John AKECH" },
+      { property: "og:title", content: "John AKECH | Infrastructure Engineering" },
       {
         property: "og:description",
         content:
-          "John Akech’s professional engineering portfolio: computing infrastructure, cloud technologies, and distributed systems.",
+          "John AKECH’s professional engineering portfolio: infrastructure engineering, cloud computing, distributed systems, and related technical interests.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

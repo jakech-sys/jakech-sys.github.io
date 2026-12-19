@@ -3,7 +3,7 @@ import { portfolioAssets } from "./assets";
 import { education } from "./education";
 
 export const profile = {
-  name: "John Akech",
+  name: "John AKECH",
   headline: "Infrastructure Engineering | Cloud & Distributed Systems",
   get university() {
     return education[0]?.university ?? "";
@@ -18,7 +18,8 @@ export const profile = {
     return education[0]?.graduation ?? 0;
   },
   location: "Kigali, Rwanda",
-  availability: "Open to Summer 2027 Internship Opportunities",
+  availability:
+    "Open to Summer 2027 internship opportunities in infrastructure, cloud, and DevOps engineering",
   github: "https://github.com/jakech-sys",
   linkedin: "https://www.linkedin.com/in/john-akech/",
   siteUrl: site.url,

@@ -1,10 +1,10 @@
-# John Akech — Engineering Portfolio
+# John AKECH — Engineering Portfolio
 
-An independently maintained professional portfolio for John Akech, an MSIT Professional Track student at Carnegie Mellon University Africa, Kigali, Rwanda, expected graduation 2028.
+An independently maintained professional portfolio for John AKECH, an MSIT Professional Track student at Carnegie Mellon University Africa, Kigali, Rwanda, expected graduation 2028.
 
-**Aspiring Infrastructure and Platform Engineer | Intelligent Computing Systems**
+**Infrastructure Engineering | Cloud & Distributed Systems**
 
-John Akech is an MSIT student at Carnegie Mellon University Africa preparing for infrastructure, cloud, networking, and platform engineering internships. His technical interests include the infrastructure and operational practices behind intelligent agent systems. The site supports ongoing publication of authentic projects, laboratory documentation, and engineering notes; it does not claim experience or qualifications that have not been supplied.
+John AKECH is a Master of Science in Information Technology student at Carnegie Mellon University Africa with interests in computing infrastructure, cloud technologies, distributed systems, and automation. He is developing his technical foundation through graduate study, hands-on practice, and independent learning. He is open to Summer 2027 internship opportunities in infrastructure, cloud, and DevOps engineering. The site supports ongoing publication of authentic projects, laboratory documentation, and engineering notes; it does not claim experience or qualifications that have not been supplied.
 
 Production destination: **https://jakech.me**. The GitHub Actions workflow deploys the static site to GitHub Pages on updates to `main`.
 
@@ -60,7 +60,7 @@ src/routes/                     File-based home, about, résumé, contact, colle
 src/lib/                        Content schema, lookups and metadata helpers
 src/styles.css                  Theme tokens, layout, print/reduced-motion rules
 src/test/                       Integrity, routing and publishing tests
-public/images/brand/            John Akech wordmark logo
+public/images/brand/            John AKECH wordmark logo
 public/                         Favicon, generated sitemap/robots, images and documents
 public/CNAME                    Generated from the canonical site origin
 vite.config.ts                  Explicit static paths and Pages configuration
@@ -81,9 +81,9 @@ The agent lifecycle is maintained once in `src/config/skills.ts` and organized a
 3. **Security & Governance — Govern:** workload identity, SPIFFE, Zero Trust, keyless authentication, least privilege, tool policy, auditability, and human oversight. Governance is part of dependable system design.
 4. **Observability & Optimization — Optimize:** agent and tool-call traces, evaluation, latency and token budgets, cost, documentation, and operational reliability. These extend established platform, reliability, and observability practices.
 
-The homepage summarizes the lifecycle in the engineering landscape. The About page contains the full stage descriptions and concept lists, available through keyboard-accessible disclosures. The résumé summarizes the area without duplicating its entire taxonomy. All seven domains are labeled **Technical interest**, while `technicalSkills` remains a separate evidence-classified list. Do not describe a listed interest as current learning, hands-on experience, or demonstrated competence unless there is evidence.
+The homepage summarizes the lifecycle in the engineering landscape. The About page contains the full stage descriptions and concept lists, available through keyboard-accessible disclosures. The résumé summarizes the area without duplicating its entire taxonomy. All seven domains are labeled **Technical Interest**, while `technicalSkills` remains a separate evidence-classified list. Do not describe a listed interest as Currently Learning, Hands-on Experience, or Demonstrated Competence unless there is evidence.
 
-The names **Agent Development Kit (ADK)**, **Google Agents CLI**, **Agent Runtime**, **Agent Identity**, **Agent Gateway**, **Memory Bank**, **Google Kubernetes Engine (GKE)**, and **Google Cloud Run** refer to Google-specific products or tools. Agent patterns, MCP, Kubernetes, SPIFFE, and OpenTelemetry are independent concepts or projects; no single vendor stack is required.
+The names **Agent Development Kit (ADK)**, **Agents CLI**, **Agent Runtime**, **Agent Identity**, **Agent Gateway**, **Memory Bank**, **Google Kubernetes Engine (GKE)**, **Cloud Run**, and the Cloud Trace, Cloud Logging, and Cloud Monitoring services refer to Google-specific products or tools. Agent patterns, MCP, Kubernetes, SPIFFE, and OpenTelemetry are independent concepts or projects; no single vendor stack is required.
 
 ### Established visual system
 
@@ -106,7 +106,7 @@ The header wordmark is the local SVG at `public/images/brand/john-akech-logo.svg
 ### Official technical references
 
 - [Agent Development Kit](https://google.github.io/adk-docs/) — agent frameworks, workflows, tools, evaluation, and tracing.
-- [Google Agents CLI](https://google.github.io/agents-cli/) — development, evaluation, deployment, and observability lifecycle tooling.
+- [Agents CLI](https://google.github.io/agents-cli/) — development, evaluation, deployment, and observability lifecycle tooling.
 - [Google Cloud Agent Runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime), [Cloud Run](https://cloud.google.com/run/docs/overview/what-is-cloud-run), and [Google Kubernetes Engine](https://cloud.google.com/kubernetes-engine/docs) — examples of managed, serverless, and Kubernetes deployment options.
 - [Google Cloud agent platform overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview) — product-specific Agent Identity, Agent Gateway, and Memory Bank capabilities.
 - [Model Context Protocol](https://modelcontextprotocol.io/introduction) and its [authorization guidance](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/authorization) — standardized integrations do not replace authentication or access-control design.
@@ -214,7 +214,7 @@ Edit `src/config/profile.ts` for headline, location, availability, GitHub/Linked
 
 Add authentic, verified entries to the relevant files:
 
-- `src/config/skills.ts`: `technicalSkills` with a level of `Technical interest`, `Currently learning`, `Hands-on experience`, or `Demonstrated competence`, and optional evidence URL.
+- `src/config/skills.ts`: `technicalSkills` with a level of `Technical Interest`, `Currently Learning`, `Hands-on Experience`, or `Demonstrated Competence`, and optional evidence URL.
 - `src/config/experience.ts`: organization, position, employment type, location, dates, responsibilities, contributions, technologies, and accomplishments.
 - `src/config/certifications.ts`: name, issuer, dates, optional verification URL, public credential ID, and badge.
 - `src/config/achievements.ts`: title, organization, date, description, and optional supporting URL.

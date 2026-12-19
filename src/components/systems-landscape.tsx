@@ -8,14 +8,10 @@ export function SystemsLandscape() {
       <div className="site-container">
         <div className="landscape-heading">
           <div>
-            <p className="eyebrow">INFRASTRUCTURE FOR INTELLIGENT SYSTEMS</p>
-            <h2 id="landscape-heading">Engineering from foundations to intelligent systems.</h2>
+            <p className="eyebrow">TECHNICAL DIRECTION</p>
+            <h2 id="landscape-heading">Infrastructure, cloud, and intelligent systems</h2>
           </div>
-          <p>
-            This landscape connects my interests in computing foundations, cloud platforms, agent
-            engineering, and reliable operations. It organizes my learning; it does not depict a
-            system I have built.
-          </p>
+          <p>This is a map of my areas of interest. It does not depict systems I have built.</p>
         </div>
         <figure
           className="landscape-figure"
@@ -49,14 +45,6 @@ export function SystemsLandscape() {
               );
             })}
           </ol>
-          <div className="landscape-crosscutting">
-            <p className="eyebrow">QUESTIONS I WANT TO FOLLOW ACROSS EACH STAGE</p>
-            <ul>
-              <li>Security</li>
-              <li>Reliability</li>
-              <li>Maintainability</li>
-            </ul>
-          </div>
           <figcaption className="landscape-caption" id="landscape-caption">
             These are technical interests, not verified skills or completed engineering work.
           </figcaption>
