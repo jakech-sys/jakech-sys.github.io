@@ -27,7 +27,15 @@ export function generateContent(projectRoot = root) {
       entries.push(entry);
     }
   }
-  entries.sort((a, b) => b.date.localeCompare(a.date));
+  entries.sort((a, b) => {
+    if (a.order !== undefined && b.order !== undefined) return a.order - b.order;
+    if (a.order !== undefined) return -1;
+    if (b.order !== undefined) return 1;
+    if (a.date && b.date) return b.date.localeCompare(a.date);
+    if (a.date) return -1;
+    if (b.date) return 1;
+    return a.title.localeCompare(b.title);
+  });
   const output = resolve(projectRoot, "src/content/published.json");
   const json = JSON.stringify(entries, null, 2) + "\n";
   if (!existsSync(output) || readFileSync(output, "utf8") !== json) writeFileSync(output, json);

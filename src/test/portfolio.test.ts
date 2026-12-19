@@ -31,8 +31,18 @@ describe("Professional integrity", () => {
   it("does not expose an unavailable résumé download", () => {
     expect(profile.resumePdf).toBe("");
   });
-  it("contains no fabricated projects, labs or notes", () => {
-    expect(entries).toEqual([]);
+  it("contains only the verified submitted course projects", () => {
+    expect(entries.map((entry) => entry.slug).sort()).toEqual([
+      "azure-vmss-autoscaling",
+      "docker-swarm-kubernetes-azure",
+      "enterprise-cloud-migration",
+      "openstack-networking-application",
+    ]);
+    expect(entries.every((entry) => entry.status === "Completed")).toBe(true);
+    expect(entries.map((entry) => entry.order)).toEqual([1, 2, 3, 4]);
+    const teamProject = entries.find((entry) => entry.slug === "enterprise-cloud-migration");
+    expect(teamProject?.repository).toBe("https://github.com/saul888/Group3-Cloud-Migration-2026");
+    expect(entries.every((entry) => Boolean(entry.report))).toBe(true);
   });
   it("uses the owner-supplied portfolio domain", () => {
     expect(profile.siteUrl).toBe("https://jakech.me");

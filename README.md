@@ -14,7 +14,7 @@ Production destination: **https://jakech.me**. The GitHub Actions workflow deplo
 - Shared compact navigation, an original JA monogram and favicon, keyboard controls, and light/dark themes.
 - A conceptual engineering landscape connects infrastructure foundations, cloud platforms, agent systems, and reliable operations; it is not presented as a completed system.
 - Seven technical focus areas represent interests, not experience. Optional skills have explicit evidence levels.
-- Empty projects, labs, and notes have no navigation links or static collection exports.
+- Collections with no published entries have no navigation links or static collection exports.
 - No fabricated employment, certifications, projects, posts, statistics, or portraits.
 - No contact form, database, authentication, trackers, paid APIs, or hosting-service dependency at runtime.
 - The authorized portrait is self-hosted in `public/images/`. A real résumé PDF can be added later; unavailable downloads remain hidden.

@@ -81,7 +81,7 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
         <h1 className="page-title">{entry.title}</h1>
         <p className="page-lead">{entry.summary}</p>
         <div className="entry-meta">
-          <time dateTime={entry.date}>{entry.date}</time>
+          {entry.date && <time dateTime={entry.date}>{entry.date}</time>}
           {entry.updated && <span>Updated {entry.updated}</span>}
           <span>{entry.readingTime} min read</span>
           {entry.status && <span>{entry.status}</span>}
@@ -125,6 +125,19 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
         )}
       </div>
       <div className="article-links">
+        {entry.report && (
+          <Button variant="outline" asChild>
+            <a
+              href={entry.report}
+              {...(entry.report.startsWith("https://")
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              View project report
+              <ArrowUpRight />
+            </a>
+          </Button>
+        )}
         {entry.repository && (
           <Button variant="outline" asChild>
             <a href={entry.repository} target="_blank" rel="noopener noreferrer">

@@ -7,7 +7,8 @@ import { getCollection, collectionNames } from "@/lib/content";
 import type { ContentKind } from "@/lib/content-schema";
 import { profile } from "@/config/profile";
 const descriptions = {
-  projects: "Engineering projects, decisions, and lessons from implementation.",
+  projects:
+    "Selected infrastructure and cloud engineering projects with implementation details and submitted reports.",
   labs: "Practical experiments in computing infrastructure and system behavior.",
   notes: "Technical explanations, observations, and lessons from continuous learning.",
 };
@@ -23,11 +24,8 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
   );
   return (
     <div className="site-container page-content">
-      <p className="eyebrow">ENGINEERING IN PRACTICE</p>
-      <h1 className="page-title">
-        {collectionNames[kind]}
-        <span className="text-primary">.</span>
-      </h1>
+      <p className="eyebrow">SELECTED WORK</p>
+      <h1 className="page-title">{collectionNames[kind]}</h1>
       <p className="page-lead">{descriptions[kind]}</p>
       {collection.length === 0 ? (
         <div className="empty-collection">
@@ -70,7 +68,11 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
             {filtered.map((entry) => (
               <article key={entry.slug}>
                 <div className="entry-meta">
-                  {entry.categories.join(" / ")}
+                  <span>
+                    {entry.order ? `Project ${String(entry.order).padStart(2, "0")}` : "Work"}
+                    {" / "}
+                    {entry.categories.join(" / ")}
+                  </span>
                   <span>{entry.status ?? `${entry.readingTime} min read`}</span>
                 </div>
                 <Link
@@ -88,7 +90,18 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
                   <ArrowUpRight size={20} />
                 </Link>
                 <p>{entry.summary}</p>
-                <time dateTime={entry.date}>{entry.date}</time>
+                {entry.report && (
+                  <a
+                    href={entry.report}
+                    className="text-link"
+                    target={entry.report.startsWith("https://") ? "_blank" : undefined}
+                    rel={entry.report.startsWith("https://") ? "noopener noreferrer" : undefined}
+                  >
+                    View project report
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
+                {entry.date && <time dateTime={entry.date}>{entry.date}</time>}
               </article>
             ))}
             {filtered.length === 0 && (
