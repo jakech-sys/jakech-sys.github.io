@@ -2,12 +2,15 @@ export interface Education {
   university: string;
   degree: string;
   abbreviation: string;
-  track: string;
+  track?: string;
   graduation: number;
-  location: string;
+  location?: string;
+  startDate?: string;
+  endDate?: string;
+  specialization?: string;
 }
 
-// New genuine qualifications appear on About and Résumé automatically.
+// New qualifications appear on every page that uses the shared education section.
 export const education: Education[] = [
   {
     university: "Carnegie Mellon University Africa",
@@ -16,5 +19,14 @@ export const education: Education[] = [
     track: "Professional Track",
     graduation: 2028,
     location: "Kigali, Rwanda",
+  },
+  {
+    university: "African Leadership University",
+    degree: "Bachelor of Science in Software Engineering",
+    abbreviation: "BSc",
+    graduation: 2026,
+    startDate: "January 2023",
+    endDate: "July 2026",
+    specialization: "Machine Learning",
   },
 ];

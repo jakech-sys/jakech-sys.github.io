@@ -144,7 +144,6 @@ export const focusAreas = [
       "DevOps",
       "CI/CD",
       "GitHub Actions",
-      "Platform Engineering",
       "Site Reliability Engineering (SRE)",
       "Prometheus",
       "Grafana",
@@ -169,18 +168,19 @@ export const focusAreas = [
         title: "Development & Evaluation",
         action: "Build",
         description:
-          "Design agent architectures, coordinate tools and agents, and evaluate task and response quality.",
+          "Set up an agent CLI, rebuild with the Agent Development Kit (ADK), add real Kubernetes investigation tools, and evaluate with an LLM-as-a-judge.",
         topics: [
           "AI Agents",
           "Large Language Models (LLMs)",
-          "Agents CLI",
+          "Agent CLI setup",
           "Agent Development Kit (ADK)",
+          "Rebuilding agents with ADK",
           "Agent Architecture",
           "Agent Orchestration",
           "Multi-Agent Systems",
           "Tool Integration",
           "Function Calling",
-          "Kubernetes Investigation & Diagnostics",
+          "Real Kubernetes Investigation Tools",
           "Agent Testing",
           "Agent Evaluation",
           "LLM-as-a-Judge Evaluation",
@@ -191,7 +191,7 @@ export const focusAreas = [
         title: "Deployment & Scalability",
         action: "Deploy & Scale",
         description:
-          "Explore managed and containerized runtimes, session continuity, and scalable infrastructure. MCP standardizes connections to tools and external systems; secure access still requires appropriate authentication, authorization, permissions, and policy enforcement.",
+          "Deploy on Agent Runtime, GKE, or serverless platforms; MCP connects cluster tools, while authentication, authorization, and policy enforce secure access; use Memory Bank for cross-session memory.",
         topics: [
           "Agent Runtime",
           "Google Kubernetes Engine (GKE)",
@@ -211,7 +211,7 @@ export const focusAreas = [
         title: "Security & Governance",
         action: "Govern",
         description:
-          "Treat identity, bounded tool access, policy, auditability, and human oversight as essential to dependable intelligent systems.",
+          "Use SPIFFE agent identity and zero-trust access without static keys; govern approved and denied tools through an Agent Gateway.",
         topics: [
           "Agent Identity",
           "Secure Production Identity Framework for Everyone (SPIFFE)",
@@ -233,7 +233,7 @@ export const focusAreas = [
         title: "Observability & Optimization",
         action: "Optimize",
         description:
-          "Apply established observability, reliability, and platform practices to agent execution, performance, cost, and operational governance.",
+          "Observe with Cloud Trace, Cloud Logging, and Cloud Monitoring; document governance and manage costs with token and duration budgets.",
         topics: [
           "Agent observability",
           "Cloud Trace",

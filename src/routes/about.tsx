@@ -15,22 +15,25 @@ function About() {
   return (
     <>
       <section className="site-container page-content about-intro">
-        <p className="eyebrow">{pageContent.about.eyebrow}</p>
         <h1 className="page-title">{pageContent.about.title}</h1>
         <p className="page-lead about-lead">{pageContent.about.introduction}</p>
         <div className="about-layout">
           <div className="about-copy">
             <section>
-              <h2>Technical interests</h2>
+              <h2>Technical Interests</h2>
               <p>{pageContent.about.interests}</p>
             </section>
             <section>
-              <h2>Internship direction</h2>
-              <p>{pageContent.about.careerDirection}</p>
+              <h2>Learning Approach</h2>
+              <p>{pageContent.about.learningApproach}</p>
             </section>
             <section>
-              <h2>How I learn</h2>
-              <p>{pageContent.about.learningApproach}</p>
+              <h2>Career Aspirations</h2>
+              <p>{pageContent.about.careerDirection}</p>
+              <p>
+                My longer-term goal is to develop the knowledge and engineering judgment required to
+                build and operate reliable, secure, and scalable computing systems.
+              </p>
             </section>
             <Button variant="outline" asChild>
               <a href={profile.github} target="_blank" rel="noopener noreferrer">

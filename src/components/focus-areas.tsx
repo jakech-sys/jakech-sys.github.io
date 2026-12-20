@@ -1,70 +1,48 @@
-import {
-  Server,
-  Cloud,
-  Network,
-  Code2,
-  Boxes,
-  Activity,
-  Workflow,
-  ArrowUpRight,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { focusAreas, getFocusAreaHighlights, type FocusArea } from "@/config/skills";
-const icons = {
-  server: Server,
-  cloud: Cloud,
-  network: Network,
-  code: Code2,
-  boxes: Boxes,
-  activity: Activity,
-  workflow: Workflow,
-} satisfies Record<FocusArea["icon"], LucideIcon>;
+import { focusAreas, getFocusAreaHighlights } from "@/config/skills";
 export function FocusAreas({ detailed = false }: { detailed?: boolean }) {
   return (
-    <section className="focus-section site-container" aria-labelledby="focus-heading">
+    <section
+      className="focus-section site-container"
+      id="technical-focus"
+      tabIndex={-1}
+      aria-labelledby="focus-heading"
+    >
       <div className="section-heading">
         <div>
-          <p className="eyebrow">THE SYSTEMS BEHIND MODERN COMPUTING</p>
           <h2 id="focus-heading">Technical Focus Areas</h2>
         </div>
         {!detailed && (
           <Link to="/about/" className="text-link">
-            More about me <ArrowUpRight size={16} />
+            Focus details <ArrowUpRight size={16} />
           </Link>
         )}
       </div>
       <p className="section-intro">
-        Exploring the interconnected disciplines behind reliable, secure, scalable, and intelligent
-        computing systems, with a long-term focus on infrastructure and platform engineering.
+        These areas reflect my technical interests and ongoing learning in infrastructure, cloud,
+        and DevOps engineering.
       </p>
+      {detailed && (
+        <p className="focus-disclaimer">
+          Areas of interest are kept separate from demonstrated competencies and verified skills.
+        </p>
+      )}
       <div className={detailed ? "focus-grid detailed" : "focus-grid"}>
         {focusAreas.map((area) => {
-          const Icon = icons[area.icon];
           const lifecycle = "stages" in area ? area.stages : undefined;
           return (
             <article
               className={`focus-item${lifecycle ? " focus-item-lifecycle" : ""}`}
               key={area.id}
             >
-              <div className="focus-item-top">
-                <Icon size={22} strokeWidth={1.5} />
-                <span>{area.id}</span>
-              </div>
               <h3>{area.title}</h3>
               <p>{area.summary}</p>
-              {lifecycle ? (
+              {lifecycle && detailed ? (
                 <ol className="agent-lifecycle" aria-label="Agent engineering lifecycle">
-                  {lifecycle.map((stage, index) => (
+                  {lifecycle.map((stage) => (
                     <li key={stage.id} className="agent-lifecycle-stage">
-                      <p className="eyebrow">
-                        <span>{stage.action}</span>
-                        {index < lifecycle.length - 1 && (
-                          <span aria-hidden="true" className="agent-lifecycle-arrow">
-                            →
-                          </span>
-                        )}
-                      </p>
+                      <p className="lifecycle-action">{stage.action}</p>
                       <h4>{stage.title}</h4>
                       <p>{stage.description}</p>
                       {detailed && (
@@ -80,6 +58,15 @@ export function FocusAreas({ detailed = false }: { detailed?: boolean }) {
                     </li>
                   ))}
                 </ol>
+              ) : lifecycle ? (
+                <ol className="agent-lifecycle-summary" aria-label="Agent engineering lifecycle">
+                  {lifecycle.map((stage) => (
+                    <li key={stage.id}>
+                      <strong>{stage.action}</strong>
+                      <span>{stage.description}</span>
+                    </li>
+                  ))}
+                </ol>
               ) : (
                 <div className="topic-list">
                   {getFocusAreaHighlights(area)?.map((topic) => (
@@ -87,7 +74,6 @@ export function FocusAreas({ detailed = false }: { detailed?: boolean }) {
                   ))}
                 </div>
               )}
-              <span className="learning-label">TECHNICAL INTEREST · NOT A VERIFIED SKILL</span>
             </article>
           );
         })}

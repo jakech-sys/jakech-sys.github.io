@@ -23,10 +23,6 @@ export function ProfilePortrait({ framed = false }: { framed?: boolean }) {
   return (
     <figure className="portrait-block">
       <div className="portrait-frame">{image}</div>
-      <figcaption>
-        <span>{profile.name.toUpperCase()}</span>
-        <span>{profile.portraitCaption}</span>
-      </figcaption>
     </figure>
   );
 }

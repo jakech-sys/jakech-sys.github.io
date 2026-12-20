@@ -18,7 +18,6 @@ function Resume() {
   return (
     <div className="site-container page-content resume-page">
       <div className="resume-toolbar">
-        <p className="eyebrow">{pageContent.resume.eyebrow}</p>
         <div className="flex gap-2">
           {profile.resumePdf && (
             <Button asChild>
@@ -58,7 +57,7 @@ function Resume() {
         <EducationSection />
       </section>
       <section className="resume-section">
-        <h2>Technical Interests &amp; Learning Areas</h2>
+        <h2>Technical Focus Areas</h2>
         <div className="resume-focus">
           {focusAreas.map((area) => (
             <div key={area.id}>
@@ -73,9 +72,7 @@ function Resume() {
           <h2>Engineering projects</h2>
           {projects.map((project) => (
             <div key={project.slug}>
-              <h3>
-                {project.title} · {project.status}
-              </h3>
+              <h3>{project.title}</h3>
               <p>{project.summary}</p>
             </div>
           ))}

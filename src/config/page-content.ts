@@ -2,25 +2,24 @@
 export const pageContent = {
   index: {
     introduction:
-      "I am a Master of Science in Information Technology student at Carnegie Mellon University Africa with interests in computing infrastructure, cloud technologies, distributed systems, and automation.",
+      "I am a Master of Science in Information Technology student at Carnegie Mellon University Africa. My interests include computing infrastructure, cloud technologies, distributed systems, and automation.",
     focus:
-      "I am developing my technical foundation through graduate study, hands-on practice, and independent learning.",
+      "Through graduate study and hands-on projects, I am developing my understanding of how computing systems are deployed, secured, maintained, and operated.",
     metadata: {
-      title: "John AKECH | Infrastructure Engineering",
+      title: "Infrastructure & Cloud Engineering Portfolio | John AKECH",
       description:
-        "John AKECH is a Master of Science in Information Technology student at Carnegie Mellon University Africa developing a foundation in computing infrastructure, cloud technologies, distributed systems, and automation.",
+        "Meet John AKECH, an MSIT student at Carnegie Mellon University Africa exploring infrastructure engineering, cloud and distributed systems, and intelligent systems through study and project work.",
     },
   },
   about: {
-    eyebrow: "ABOUT",
     introduction:
-      "I am a Master of Science in Information Technology student in the Professional Track at Carnegie Mellon University Africa.",
+      "I am pursuing a Master of Science in Information Technology at Carnegie Mellon University Africa on the Professional Track, with an expected graduation year of 2028.",
     interests:
-      "I enjoy understanding how computing systems are built, deployed, secured, maintained, and improved. My current interests include cloud technologies, distributed systems, networking, infrastructure automation, containers, and agentic systems.",
+      "I am interested in how computing systems communicate, how applications are deployed, and how infrastructure can be secured, maintained, and improved. I am also exploring the infrastructure and operational practices that support intelligent agents.",
     careerDirection:
-      "I am seeking Summer 2027 internship opportunities in infrastructure, cloud, or DevOps engineering. I want to contribute to practical work while learning from experienced engineers.",
+      "I am seeking Summer 2027 internship opportunities in infrastructure, cloud, and DevOps engineering, where I can gain practical experience, learn from experienced engineers, and contribute to meaningful technical work.",
     learningApproach:
-      "My graduate studies and independent work guide what I study next. I test ideas where possible and keep my technical interests separate from capabilities I have demonstrated.",
+      "I approach technical learning by studying fundamental concepts, experimenting with systems, observing their behavior, and investigating problems when things do not work as expected.",
     metadata: {
       title: "About John AKECH | Infrastructure Engineering",
       description:
@@ -29,7 +28,6 @@ export const pageContent = {
     title: "About John AKECH",
   },
   resume: {
-    eyebrow: "PROFESSIONAL PROFILE",
     summary:
       "Master of Science in Information Technology student at Carnegie Mellon University Africa developing a technical foundation in computing infrastructure, cloud technologies, distributed systems, and automation through graduate study, hands-on practice, and independent learning.",
     metadata: {
@@ -39,13 +37,12 @@ export const pageContent = {
     },
   },
   contact: {
-    eyebrow: "CONTACT",
     introduction:
-      "I welcome conversations about infrastructure engineering, cloud platforms, distributed systems, and the engineering foundations of intelligent agents.",
+      "I am open to Summer 2027 internship opportunities in infrastructure, cloud, and DevOps engineering. I also welcome professional conversations about computing systems, technical learning, and engineering projects.",
     metadata: {
       title: "Contact | John AKECH",
       description:
-        "Contact John AKECH in Kigali, Rwanda about infrastructure, cloud, distributed systems, and platform engineering opportunities.",
+        "Contact John AKECH in Kigali, Rwanda about infrastructure, cloud, distributed systems, and DevOps engineering opportunities.",
     },
     title: "Contact",
   },

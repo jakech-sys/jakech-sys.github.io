@@ -2,17 +2,24 @@
 
 An independently maintained professional portfolio for John AKECH, an MSIT Professional Track student at Carnegie Mellon University Africa, Kigali, Rwanda, expected graduation 2028.
 
-**Infrastructure Engineering | Cloud & Distributed Systems**
+**Infrastructure Engineering | Cloud & Distributed Systems | Intelligent Systems**
 
 John AKECH is a Master of Science in Information Technology student at Carnegie Mellon University Africa with interests in computing infrastructure, cloud technologies, distributed systems, and automation. He is developing his technical foundation through graduate study, hands-on practice, and independent learning. He is open to Summer 2027 internship opportunities in infrastructure, cloud, and DevOps engineering. The site supports ongoing publication of authentic projects, laboratory documentation, and engineering notes; it does not claim experience or qualifications that have not been supplied.
 
 Production destination: **https://jakech.me**. The GitHub Actions workflow deploys the static site to GitHub Pages on updates to `main`.
 
+## Copyright and third-party materials
+
+- Copyright in John AKECH's original personal branding, biography, portrait, custom design, written publications, and project documentation is reserved. See [COPYRIGHT.md](COPYRIGHT.md) for the usage notice.
+- The package is marked `private` and `UNLICENSED`; this does not add an open-source license or grant reuse rights for original personal materials.
+- Dependency and third-party licenses remain controlled by their upstream packages and must be preserved. The repository does not replace or supersede those licenses.
+- Publicly available source does not constitute permission to reproduce owner-controlled personal materials.
+
 ## Design and integrity
 
 - An architectural/editorial visual system with porcelain, deep navy, slate, and teal theme tokens; system fonts keep rendering and delivery independent.
 - Shared compact navigation, an original JA monogram and favicon, keyboard controls, and light/dark themes.
-- A conceptual engineering landscape connects infrastructure foundations, cloud platforms, agent systems, and reliable operations; it is not presented as a completed system.
+- The homepage prioritizes the profile, completed projects, and concise technical interests rather than conceptual diagrams or decorative system artwork.
 - Seven technical focus areas represent interests, not experience. Optional skills have explicit evidence levels.
 - Collections with no published entries have no navigation links or static collection exports.
 - No fabricated employment, certifications, projects, posts, statistics, or portraits.
@@ -87,7 +94,7 @@ The names **Agent Development Kit (ADK)**, **Agents CLI**, **Agent Runtime**, **
 
 ### Established visual system
 
-The interface retains its architectural/editorial identity, semantic theme tokens, system typography, and existing responsive breakpoints. Keep new layouts aligned to these roles rather than introducing one-off colors or decorative AI motifs.
+The interface retains an engineering-editorial identity, semantic theme tokens, local IBM Plex typography, and existing responsive breakpoints. Keep new layouts aligned to these roles rather than introducing one-off colors or decorative AI motifs.
 
 | Role             | Light     | Dark      |
 | ---------------- | --------- | --------- |

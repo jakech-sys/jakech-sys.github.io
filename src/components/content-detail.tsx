@@ -77,14 +77,15 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
         {collectionNames[entry.kind]}
       </Link>
       <header className="article-header">
-        <p className="eyebrow">{entry.categories.join(" / ")}</p>
         <h1 className="page-title">{entry.title}</h1>
         <p className="page-lead">{entry.summary}</p>
         <div className="entry-meta">
-          {entry.date && <time dateTime={entry.date}>{entry.date}</time>}
-          {entry.updated && <span>Updated {entry.updated}</span>}
-          <span>{entry.readingTime} min read</span>
-          {entry.status && <span>{entry.status}</span>}
+          {entry.kind !== "projects" && entry.date && (
+            <time dateTime={entry.date}>{entry.date}</time>
+          )}
+          {entry.kind !== "projects" && entry.updated && <span>Updated {entry.updated}</span>}
+          {entry.kind === "notes" && <span>{entry.readingTime} min read</span>}
+          {entry.status && entry.status !== "Completed" && <span>{entry.status}</span>}
         </div>
         {entry.cover && <img className="article-cover" src={entry.cover} alt={entry.title} />}
       </header>
@@ -115,7 +116,6 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
         </div>
         {headings.length > 0 && (
           <aside className="article-toc">
-            <p className="eyebrow">ON THIS PAGE</p>
             {headings.map((heading, i) => (
               <a key={`${heading}-${i}`} href={`#${headingId(heading)}`}>
                 {heading}
@@ -166,10 +166,19 @@ export function ContentDetail({ entry }: { entry: ContentEntry }) {
           ))}
         </section>
       )}
-      <nav className="adjacent-entries" aria-label="Adjacent entries">
+      <nav
+        className="adjacent-entries"
+        aria-label={entry.kind === "projects" ? "Project navigation" : "Adjacent entries"}
+      >
         {adjacent.map((item) => (
           <Link className="text-link" key={item.slug} to={destination} params={{ slug: item.slug }}>
-            {collection.indexOf(item) < index ? "Newer: " : "Older: "}
+            {entry.kind === "projects"
+              ? collection.indexOf(item) < index
+                ? "Previous project: "
+                : "Next project: "
+              : collection.indexOf(item) < index
+                ? "Newer: "
+                : "Older: "}
             {item.title}
             <ArrowUpRight size={16} />
           </Link>

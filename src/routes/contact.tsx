@@ -17,7 +17,6 @@ export const Route = createFileRoute("/contact")({
 function Contact() {
   return (
     <section className="site-container page-content contact-page">
-      <p className="eyebrow">{pageContent.contact.eyebrow}</p>
       <h1 className="page-title">{pageContent.contact.title}</h1>
       <p className="page-lead">{pageContent.contact.introduction}</p>
       <Availability />

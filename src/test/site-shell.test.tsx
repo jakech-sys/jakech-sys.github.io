@@ -3,8 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { SiteShell } from "@/components/site-shell";
 
+const routerPath = vi.hoisted(() => ({ value: "/about" }));
+
 vi.mock("@tanstack/react-router", () => ({
-  useRouterState: () => "/about",
+  useRouterState: () => routerPath.value,
   Link: ({
     to,
     children,
@@ -28,6 +30,7 @@ vi.mock("@tanstack/react-router", () => ({
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  routerPath.value = "/about";
 });
 
 describe("Mobile navigation", () => {
@@ -49,10 +52,10 @@ describe("Mobile navigation", () => {
 
   it("closes an open menu when switching to the desktop layout", () => {
     const desktop = new EventTarget();
-    Object.assign(desktop, { matches: false, media: "(min-width: 761px)" });
+    Object.assign(desktop, { matches: false, media: "(min-width: 901px)" });
     const matchMedia = window.matchMedia;
     vi.spyOn(window, "matchMedia").mockImplementation((query) =>
-      query === "(min-width: 761px)" ? (desktop as MediaQueryList) : matchMedia(query),
+      query === "(min-width: 901px)" ? (desktop as MediaQueryList) : matchMedia(query),
     );
     render(
       <SiteShell>
@@ -62,6 +65,21 @@ describe("Mobile navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
     Object.assign(desktop, { matches: true });
     act(() => desktop.dispatchEvent(new Event("change")));
+    expect(screen.queryByRole("navigation", { name: "Mobile navigation" })).not.toBeInTheDocument();
+  });
+
+  it("uses homepage anchors and closes the mobile menu after selection", () => {
+    routerPath.value = "/";
+    render(
+      <SiteShell>
+        <h1>Profile</h1>
+      </SiteShell>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    const navigation = screen.getByRole("navigation", { name: "Mobile navigation" });
+    const projects = within(navigation).getByRole("link", { name: "Projects" });
+    expect(projects).toHaveAttribute("href", "/#projects");
+    fireEvent.click(projects);
     expect(screen.queryByRole("navigation", { name: "Mobile navigation" })).not.toBeInTheDocument();
   });
 });

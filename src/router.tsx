@@ -10,6 +10,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Restored positions should not animate over a newly requested hash target.
+    scrollRestorationBehavior: "instant",
     // Directory-style URLs match static hosting and avoid trailing-slash redirect loops.
     trailingSlash: "always",
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.

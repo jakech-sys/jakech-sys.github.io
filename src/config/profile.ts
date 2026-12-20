@@ -4,7 +4,7 @@ import { education } from "./education";
 
 export const profile = {
   name: "John AKECH",
-  headline: "Infrastructure Engineering | Cloud & Distributed Systems",
+  headline: "Infrastructure Engineering | Cloud & Distributed Systems | Intelligent Systems",
   get university() {
     return education[0]?.university ?? "";
   },

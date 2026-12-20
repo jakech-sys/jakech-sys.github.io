@@ -18,10 +18,7 @@ export const Route = createFileRoute("/404")({
 function NotFoundPage() {
   return (
     <section className="site-container page-content">
-      <p className="eyebrow">404</p>
-      <h1 className="page-title">
-        Page not found<span className="text-primary">.</span>
-      </h1>
+      <h1 className="page-title">Page not found</h1>
       <p className="page-lead">This page may have moved or is no longer available.</p>
       <Button asChild className="mt-8">
         <Link to="/">

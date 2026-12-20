@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { profile } from "@/config/profile";
+import { education } from "@/config/education";
 import { focusAreas, technicalSkills } from "@/config/skills";
 import { portfolioAssets } from "@/config/assets";
 import { pageHead } from "@/lib/seo";
@@ -18,10 +19,21 @@ const metadata = {
 describe("Professional integrity", () => {
   it("uses the established personal name and headline", () => {
     expect(profile.name).toBe("John AKECH");
-    expect(profile.headline).toBe("Infrastructure Engineering | Cloud & Distributed Systems");
+    expect(profile.headline).toBe(
+      "Infrastructure Engineering | Cloud & Distributed Systems | Intelligent Systems",
+    );
   });
   it("uses the supplied graduation year", () => {
     expect(profile.graduation).toBe(2028);
+  });
+  it("includes the supplied African Leadership University degree and dates", () => {
+    expect(education[1]).toMatchObject({
+      university: "African Leadership University",
+      degree: "Bachelor of Science in Software Engineering",
+      startDate: "January 2023",
+      endDate: "July 2026",
+      specialization: "Machine Learning",
+    });
   });
   it("preserves the supplied internship availability", () => {
     expect(profile.availability).toBe(
@@ -47,7 +59,9 @@ describe("Professional integrity", () => {
       "azure-vmss-autoscaling",
     ]);
     expect(
-      entries.map((entry) => `Project ${String(entries.length - (entry.order ?? 0) + 1).padStart(2, "0")}`),
+      entries.map(
+        (entry) => `Project ${String(entries.length - (entry.order ?? 0) + 1).padStart(2, "0")}`,
+      ),
     ).toEqual(["Project 04", "Project 03", "Project 02", "Project 01"]);
     const teamProject = entries.find((entry) => entry.slug === "enterprise-cloud-migration");
     expect(teamProject?.repository).toBe("https://github.com/saul888/Group3-Cloud-Migration-2026");
@@ -81,6 +95,31 @@ describe("Professional integrity", () => {
     expect(focusAreas.map((area) => area.id)).toEqual(["01", "02", "03", "04", "05", "06", "07"]);
     expect(technicalSkills).toEqual([]);
     expect(focusAreas[6].title).toBe("AI Agents & Agentic Systems Engineering");
+  });
+  it("describes the requested agent engineering lifecycle", () => {
+    const lifecycle = focusAreas[6];
+    const stages = "stages" in lifecycle ? lifecycle.stages : [];
+    expect(stages.map((stage) => stage.action)).toEqual([
+      "Build",
+      "Deploy & Scale",
+      "Govern",
+      "Optimize",
+    ]);
+    expect(stages[0].description).toContain("agent CLI");
+    expect(stages[0].description).toContain("ADK");
+    expect(stages[0].description).toContain("Kubernetes investigation tools");
+    expect(stages[0].description).toContain("LLM-as-a-judge");
+    expect(stages[1].description).toContain("Agent Runtime");
+    expect(stages[1].description).toContain("GKE");
+    expect(stages[1].description).toContain("MCP");
+    expect(stages[1].description).toContain("Memory Bank");
+    expect(stages[2].description).toContain("SPIFFE");
+    expect(stages[2].description).toContain("without static keys");
+    expect(stages[2].description).toContain("Agent Gateway");
+    expect(stages[3].description).toContain("Cloud Trace");
+    expect(stages[3].description).toContain("Cloud Logging");
+    expect(stages[3].description).toContain("Cloud Monitoring");
+    expect(stages[3].description).toContain("token and duration budgets");
   });
   it("uses the authoritative capitalization and descriptions for the seven domains", () => {
     expect(focusAreas.map((area) => area.title)).toEqual([

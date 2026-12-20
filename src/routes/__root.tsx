@@ -19,7 +19,6 @@ function NotFoundComponent() {
   return (
     <div className="site-container page-content">
       <div>
-        <p className="eyebrow">404</p>
         <h1 className="page-title">Page not found</h1>
         <p className="page-lead">The page you are looking for does not exist or has been moved.</p>
         <div className="mt-6">

@@ -16,7 +16,6 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const collection = getCollection(kind);
-  const numberedEntries = collection.filter((entry) => entry.order !== undefined).length;
   const categories = ["All", ...new Set(collection.flatMap((entry) => entry.categories))];
   const filtered = collection.filter(
     (entry) =>
@@ -25,7 +24,6 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
   );
   return (
     <div className="site-container page-content">
-      <p className="eyebrow">SELECTED WORK</p>
       <h1 className="page-title">{collectionNames[kind]}</h1>
       <p className="page-lead">{descriptions[kind]}</p>
       {collection.length === 0 ? (
@@ -69,14 +67,13 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
             {filtered.map((entry) => (
               <article key={entry.slug}>
                 <div className="entry-meta">
-                  <span>
-                    {entry.order
-                      ? `Project ${String(numberedEntries - entry.order + 1).padStart(2, "0")}`
-                      : "Work"}
-                    {" / "}
-                    {entry.categories.join(" / ")}
-                  </span>
-                  <span>{entry.status ?? `${entry.readingTime} min read`}</span>
+                  {kind !== "projects" && (
+                    <span>
+                      {entry.status && entry.status !== "Completed" ? `${entry.status} · ` : ""}
+                      {entry.categories.join(" · ")}
+                    </span>
+                  )}
+                  {kind === "notes" && <span>{entry.readingTime} min read</span>}
                 </div>
                 <Link
                   to={
@@ -115,7 +112,6 @@ export function ContentCollection({ kind }: { kind: ContentKind }) {
                     <ArrowUpRight size={15} />
                   </a>
                 )}
-                {entry.date && <time dateTime={entry.date}>{entry.date}</time>}
               </article>
             ))}
             {filtered.length === 0 && (
